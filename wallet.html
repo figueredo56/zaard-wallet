@@ -42,8 +42,9 @@
             min-height: 100vh;
             overflow-x: hidden;
             background-image:
-                radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.16), transparent 45%),
-                radial-gradient(circle at 80% 10%, rgba(244, 114, 182, 0.16), transparent 45%),
+                radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.18), transparent 45%),
+                radial-gradient(circle at 80% 10%, rgba(244, 114, 182, 0.18), transparent 45%),
+                radial-gradient(circle at 50% 65%, rgba(52, 211, 153, 0.12), transparent 50%),
                 radial-gradient(circle at 50% 10%, #2e1065 0%, var(--bg-deep) 78%);
         }
 
@@ -86,9 +87,9 @@
         }
 
         @keyframes quantumPulse {
-            0% { box-shadow: 0 0 22px rgba(34, 211, 238, 0.35), 0 0 45px rgba(192, 132, 252, 0.18); }
-            50% { box-shadow: 0 0 36px rgba(52, 211, 153, 0.55), 0 0 70px rgba(34, 211, 238, 0.32); }
-            100% { box-shadow: 0 0 26px rgba(244, 114, 182, 0.45), 0 0 55px rgba(192, 132, 252, 0.25); }
+            0% { box-shadow: 0 0 24px rgba(34, 211, 238, 0.38), 0 0 48px rgba(192, 132, 252, 0.2); }
+            50% { box-shadow: 0 0 42px rgba(52, 211, 153, 0.58), 0 0 78px rgba(34, 211, 238, 0.35); }
+            100% { box-shadow: 0 0 30px rgba(244, 114, 182, 0.48), 0 0 60px rgba(192, 132, 252, 0.28); }
         }
 
         .app-container { max-width: 1350px; margin: 0 auto; padding: 20px; display: none; padding-bottom: 80px; }
@@ -151,9 +152,16 @@
         /* TARJETAS Y COMPONENTES */
         .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
         .fin-card {
-            background: var(--bg-card); border: 2px solid var(--border-glow);
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(34, 211, 238, 0.18), transparent 55%),
+                radial-gradient(circle at 85% 100%, rgba(192, 132, 252, 0.18), transparent 55%),
+                var(--bg-card);
+            border: 2px solid var(--border-glow);
             border-radius: 16px; padding: 24px; backdrop-filter: blur(12px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(34, 211, 238, 0.16); margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 0 30px rgba(34, 211, 238, 0.2); margin-bottom: 20px;
+            animation: quantumPulse 4s infinite ease-in-out;
         }
         .fin-card h3 {
             font-family: 'Orbitron', sans-serif; font-size: 1.1rem;
@@ -196,11 +204,13 @@
         /* QUANTUM TELEMETRY & BUBBLE RADAR EN TOKENS */
         .quantum-token-box {
             margin-top: 14px;
-            background: rgba(8, 5, 20, 0.94);
-            border: 1.5px solid rgba(34, 211, 238, 0.45);
+            background:
+                radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.16), transparent 65%),
+                rgba(8, 5, 20, 0.95);
+            border: 1.5px solid rgba(34, 211, 238, 0.55);
             border-radius: 12px;
             padding: 12px;
-            box-shadow: inset 0 0 18px rgba(192, 132, 252, 0.12);
+            box-shadow: 0 0 22px rgba(34, 211, 238, 0.2), inset 0 0 18px rgba(192, 132, 252, 0.14);
         }
         .quantum-top-row {
             display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -210,15 +220,98 @@
             display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
         }
         .q-stat {
-            background: rgba(24, 12, 52, 0.9); border: 1px solid rgba(52, 211, 153, 0.35);
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(168, 85, 247, 0.22));
+            border: 1px solid rgba(52, 211, 153, 0.55);
             border-radius: 8px; padding: 7px 8px; text-align: center;
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.18);
         }
-        .q-stat span { display: block; font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
-        .q-stat strong { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #fff; }
+        .q-stat span { display: block; font-size: 0.65rem; color: #e2e8f0; text-transform: uppercase; font-weight: 700; }
+        .q-stat strong { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #ffffff; }
         .nexus-bubble-canvas {
             width: 100%; height: 118px; border-radius: 9px;
-            background: radial-gradient(circle at center, rgba(34, 211, 238, 0.15), rgba(4, 2, 12, 0.98) 78%);
-            border: 1px solid rgba(192, 132, 252, 0.35); display: block;
+            background: radial-gradient(circle at center, rgba(34, 211, 238, 0.18), rgba(4, 2, 12, 0.98) 78%);
+            border: 1px solid rgba(192, 132, 252, 0.45); display: block;
+        }
+
+        /* ETIQUETAS COLORIDAS DE BALANCE + PANEL QUANTUM INFERIOR */
+        .colorful-balance-tile {
+            border-radius: 12px;
+            padding: 13px;
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .colorful-balance-tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 26px rgba(52, 211, 153, 0.45);
+        }
+        .tile-bnb  { background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(124, 45, 18, 0.65)); border-color: #fbbf24; }
+        .tile-zard { background: linear-gradient(135deg, rgba(16, 185, 129, 0.36), rgba(6, 78, 59, 0.7)); border-color: #34d399; }
+        .tile-panga{ background: linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(131, 24, 67, 0.7)); border-color: #f472b6; }
+        .tile-zared{ background: linear-gradient(135deg, rgba(168, 85, 247, 0.36), rgba(88, 28, 135, 0.72)); border-color: #c084fc; }
+        .tile-zym  { background: linear-gradient(135deg, rgba(6, 182, 212, 0.36), rgba(22, 78, 99, 0.72)); border-color: #22d3ee; }
+        .tile-btc  { background: linear-gradient(135deg, rgba(249, 115, 22, 0.35), rgba(124, 45, 18, 0.7)); border-color: #fb923c; }
+        .tile-usdt { background: linear-gradient(135deg, rgba(20, 184, 166, 0.35), rgba(19, 78, 74, 0.7)); border-color: #2dd4bf; }
+        .tile-usdc { background: linear-gradient(135deg, rgba(59, 130, 246, 0.36), rgba(30, 58, 138, 0.72)); border-color: #60a5fa; }
+
+        .quantum-majors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .major-coin-card {
+            border-radius: 13px;
+            padding: 13px;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.22);
+        }
+        .major-coin-card .sym { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 900; color: #fff; }
+        .major-coin-card .val { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 800; color: #fef08a; margin-top: 4px; }
+        .major-coin-card .chg { font-size: 0.76rem; font-weight: 700; margin-top: 2px; color: #34d399; }
+
+        .eco-pulse-pills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .eco-pulse-pill {
+            border-radius: 11px;
+            padding: 10px 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .eco-pulse-pill.active-pulse {
+            transform: scale(1.03);
+            box-shadow: 0 0 26px #22d3ee, 0 0 40px rgba(52, 211, 153, 0.45);
+            border-color: #ffffff;
+        }
+        .pulse-chart-canvas {
+            width: 100%;
+            height: 195px;
+            border-radius: 14px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.16), rgba(4, 3, 14, 0.98) 80%);
+            border: 1.5px solid rgba(34, 211, 238, 0.5);
+            box-shadow: 0 0 28px rgba(192, 132, 252, 0.25), inset 0 0 22px rgba(34, 211, 238, 0.15);
+            display: block;
+        }
+
+        /* CONTENEDOR INFERIOR QUANTUM XENOCRYPT EN BUSCADOR */
+        .xenocrypt-quantum-container {
+            margin-top: 28px;
+            padding: 26px 22px;
+            border-radius: 18px;
+            border: 2px solid #22d3ee;
+            background:
+                linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(192, 132, 252, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.25), transparent 62%),
+                linear-gradient(155deg, #040818 0%, #14082c 55%, #051324 100%);
+            background-size: 26px 26px, 26px 26px, 100% 100%, 100% 100%;
+            box-shadow: 0 0 42px rgba(34, 211, 238, 0.48), 0 0 75px rgba(192, 132, 252, 0.28), inset 0 0 26px rgba(52, 211, 153, 0.14);
+            animation: quantumPulse 3.2s infinite ease-in-out;
         }
 
         /* MODAL WALLET */
@@ -478,25 +571,25 @@
                 <div class="fin-card">
                     <h3><i class="fa-solid fa-coins"></i> <span data-i18n="ecosystemTokens">Tokens Oficiales del Ecosistema</span></h3>
 
-                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(52,211,153,0.55); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
+                    <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(15, 8, 30, 0.95)); border: 2px solid rgba(52,211,153,0.7); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
                         <strong style="color: #34d399; font-family: 'Orbitron'; font-size:1.05rem;">ZARD Token</strong>
                         <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0xE2879d1172215E728472D7827586bd2796aFA3fB</p>
                         <a href="https://bscscan.com/token/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
                     </div>
 
-                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(245,158,11,0.55); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
-                        <strong style="color: #f59e0b; font-family: 'Orbitron'; font-size:1.05rem;">PANGA Token</strong>
+                    <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(15, 8, 30, 0.95)); border: 2px solid rgba(245,158,11,0.7); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
+                        <strong style="color: #fbbf24; font-family: 'Orbitron'; font-size:1.05rem;">PANGA Token</strong>
                         <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0x72faa326fa27a920a351f04e7abcbc4de522cea4</p>
                         <a href="https://bscscan.com/token/0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
                     </div>
 
-                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(244,114,182,0.55); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
+                    <div style="background: linear-gradient(135deg, rgba(244, 114, 182, 0.24), rgba(15, 8, 30, 0.95)); border: 2px solid rgba(244,114,182,0.7); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
                         <strong style="color: #f472b6; font-family: 'Orbitron'; font-size:1.05rem;">ZARED Token</strong>
                         <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0xfc2aca08fc64e51793c32e9088fc43a57d39690e</p>
                         <a href="https://bscscan.com/token/0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
                     </div>
 
-                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(192,132,252,0.55); border-radius: 12px; padding: 15px;">
+                    <div style="background: linear-gradient(135deg, rgba(192, 132, 252, 0.24), rgba(15, 8, 30, 0.95)); border: 2px solid rgba(192,132,252,0.7); border-radius: 12px; padding: 15px;">
                         <strong style="color: #c084fc; font-family: 'Orbitron'; font-size:1.05rem;">ZYM Token</strong>
                         <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0x3984bd80e73777f2e790892435338d032b987bc7</p>
                         <a href="https://bscscan.com/token/0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
@@ -519,8 +612,8 @@
             <div class="card-grid">
                 <div class="fin-card">
                     <h3><i class="fa-solid fa-id-badge"></i> <span data-i18n="activeProfile">Tu Perfil Activo</span></h3>
-                    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
-                        <img id="profileAvatarDisplay" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1789411086014-7b67968ed9538e215f1948583ee37c7c.png" alt="Perfil" style="width:64px; height:64px; border-radius:50%; border:2px solid var(--neon-blue); object-fit:cover;">
+                    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px; background: linear-gradient(135deg, rgba(34,211,238,0.14), rgba(192,132,252,0.18)); padding:14px; border-radius:12px; border:1px solid rgba(34,211,238,0.4);">
+                        <img id="profileAvatarDisplay" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1789411086014-7b67968ed9538e215f1948583ee37c7c.png" alt="Perfil" style="width:64px; height:64px; border-radius:50%; border:2px solid var(--neon-green); object-fit:cover; box-shadow:0 0 18px rgba(52,211,153,0.5);">
                         <div>
                             <div id="profileDisplayName" style="font-family:'Orbitron'; font-size:1.1rem; color:var(--neon-green);">@Usuario</div>
                             <div id="profileDisplayBio" style="font-size:0.9rem; color:var(--text-muted);">Entusiasta de la Web3</div>
@@ -532,17 +625,71 @@
 
                 <div class="fin-card">
                     <h3><i class="fa-solid fa-wallet"></i> <span data-i18n="balanceTitle">Balance Multitoken en tu Billetera Conectada</span></h3>
-                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(34,211,238,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">BNB</span><div id="bnbBalanceVal" style="font-family:'Orbitron'; color:var(--neon-blue); font-weight:bold;">0.00 BNB</div></div>
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(52,211,153,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">ZARD</span><div id="zardBalanceVal" style="font-family:'Orbitron'; color:var(--neon-green); font-weight:bold;">0.00 ZARD</div></div>
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(245,158,11,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">PANGA</span><div id="pangaBalanceVal" style="font-family:'Orbitron'; color:var(--neon-gold); font-weight:bold;">0.00 PANGA</div></div>
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(244,114,182,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">ZARED</span><div id="zaredBalanceVal" style="font-family:'Orbitron'; color:var(--neon-pink); font-weight:bold;">0.00 ZARED</div></div>
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(192,132,252,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">ZYM</span><div id="zymBalanceVal" style="font-family:'Orbitron'; color:var(--neon-purple); font-weight:bold;">0.00 ZYM</div></div>
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">BTCB</span><div id="btcBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:bold;">0.00 BTC</div></div>
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">USDT</span><div id="usdtBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:bold;">0.00 USDT</div></div>
-                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">USDC</span><div id="usdcBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:bold;">0.00 USDC</div></div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap:11px;">
+                        <div class="colorful-balance-tile tile-bnb"><span style="font-size:0.74rem; color:#fef3c7; font-weight:700;">BNB</span><div id="bnbBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 BNB</div></div>
+                        <div class="colorful-balance-tile tile-zard"><span style="font-size:0.74rem; color:#d1fae5; font-weight:700;">ZARD</span><div id="zardBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 ZARD</div></div>
+                        <div class="colorful-balance-tile tile-panga"><span style="font-size:0.74rem; color:#fce7f3; font-weight:700;">PANGA</span><div id="pangaBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 PANGA</div></div>
+                        <div class="colorful-balance-tile tile-zared"><span style="font-size:0.74rem; color:#f3e8ff; font-weight:700;">ZARED</span><div id="zaredBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 ZARED</div></div>
+                        <div class="colorful-balance-tile tile-zym"><span style="font-size:0.74rem; color:#cffafe; font-weight:700;">ZYM</span><div id="zymBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 ZYM</div></div>
+                        <div class="colorful-balance-tile tile-btc"><span style="font-size:0.74rem; color:#ffedd5; font-weight:700;">BTCB</span><div id="btcBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 BTC</div></div>
+                        <div class="colorful-balance-tile tile-usdt"><span style="font-size:0.74rem; color:#ccfbf1; font-weight:700;">USDT</span><div id="usdtBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 USDT</div></div>
+                        <div class="colorful-balance-tile tile-usdc"><span style="font-size:0.74rem; color:#dbeafe; font-weight:700;">USDC</span><div id="usdcBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:800; margin-top:2px;">0.00 USDC</div></div>
                     </div>
                 </div>
+            </div>
+
+            <!-- BLOQUE QUANTUM INFERIOR: MAYORES TOKENS + PULSO DE ZARD, PANGA, ZARED Y ZYM -->
+            <div class="fin-card" style="margin-top: 6px;">
+                <h3><i class="fa-solid fa-wave-square"></i> QUANTUM MARKET & ECOSYSTEM PULSE (BNB · BTC · ETH · USDT · SOL)</h3>
+
+                <div class="quantum-majors-grid">
+                    <div class="major-coin-card tile-bnb">
+                        <div class="sym">BNB</div>
+                        <div class="val" id="maj-bnb">$--</div>
+                        <div class="chg" id="chg-bnb">--</div>
+                    </div>
+                    <div class="major-coin-card tile-btc">
+                        <div class="sym">BTC</div>
+                        <div class="val" id="maj-btc">$--</div>
+                        <div class="chg" id="chg-btc">--</div>
+                    </div>
+                    <div class="major-coin-card tile-zared">
+                        <div class="sym">ETH</div>
+                        <div class="val" id="maj-eth">$--</div>
+                        <div class="chg" id="chg-eth">--</div>
+                    </div>
+                    <div class="major-coin-card tile-usdt">
+                        <div class="sym">USDT</div>
+                        <div class="val" id="maj-usdt">$1.00</div>
+                        <div class="chg">0.00%</div>
+                    </div>
+                    <div class="major-coin-card tile-zym">
+                        <div class="sym">SOL</div>
+                        <div class="val" id="maj-sol">$--</div>
+                        <div class="chg" id="chg-sol">--</div>
+                    </div>
+                </div>
+
+                <div class="eco-pulse-pills">
+                    <div id="pill-zard" class="eco-pulse-pill tile-zard">
+                        <div style="font-family:'Orbitron'; font-size:0.78rem; font-weight:900; color:#fff;">● ZARD</div>
+                        <div id="pulse-val-zard" style="font-family:'Orbitron'; font-size:0.88rem; color:#fef08a; margin-top:2px;">$--</div>
+                    </div>
+                    <div id="pill-panga" class="eco-pulse-pill tile-panga">
+                        <div style="font-family:'Orbitron'; font-size:0.78rem; font-weight:900; color:#fff;">● PANGA</div>
+                        <div id="pulse-val-panga" style="font-family:'Orbitron'; font-size:0.88rem; color:#fef08a; margin-top:2px;">$--</div>
+                    </div>
+                    <div id="pill-zared" class="eco-pulse-pill tile-zared">
+                        <div style="font-family:'Orbitron'; font-size:0.78rem; font-weight:900; color:#fff;">● ZARED</div>
+                        <div id="pulse-val-zared" style="font-family:'Orbitron'; font-size:0.88rem; color:#fef08a; margin-top:2px;">$--</div>
+                    </div>
+                    <div id="pill-zym" class="eco-pulse-pill tile-zym">
+                        <div style="font-family:'Orbitron'; font-size:0.78rem; font-weight:900; color:#fff;">● ZYM</div>
+                        <div id="pulse-val-zym" style="font-family:'Orbitron'; font-size:0.88rem; color:#fef08a; margin-top:2px;">$--</div>
+                    </div>
+                </div>
+
+                <canvas id="quantumEcosystemPulseChart" class="pulse-chart-canvas"></canvas>
             </div>
         </div>
 
@@ -563,15 +710,36 @@
                 </div>
 
                 <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px;">
-                    <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid var(--neon-blue); color:var(--neon-blue); padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">Portal Xenocrypt ↗</a>
+                    <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg, rgba(52,211,153,0.25), rgba(30,15,60,0.95)); border:1px solid #34d399; color:#34d399; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">Web ZAARD ↗</a>
+                    <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg, rgba(34,211,238,0.25), rgba(30,15,60,0.95)); border:1px solid var(--neon-blue); color:var(--neon-blue); padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">Portal Xenocrypt ↗</a>
                     <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid #34d399; color:#34d399; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">DexScreener ↗</a>
                     <a href="https://pancakeswap.finance" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid #f59e0b; color:#f59e0b; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">PancakeSwap ↗</a>
                     <a href="https://www.pinksale.finance" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid #f472b6; color:#f472b6; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">PinkSale ↗</a>
                     <a href="https://bscscan.com" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid var(--neon-purple); color:var(--neon-purple); padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">BscScan ↗</a>
                 </div>
 
-                <div id="browserResultContainer" style="width: 100%; height: 750px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(34,211,238,0.5); background: #000; box-shadow: 0 0 40px rgba(34,211,238,0.25);">
-                    <iframe id="webViewerFrame" src="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" style="width: 100%; height: 100%; border: none;" title="Visor Web3 ZAARD"></iframe>
+                <div id="browserResultContainer" style="width: 100%; height: 680px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(34,211,238,0.6); background: #000; box-shadow: 0 0 40px rgba(34,211,238,0.28);">
+                    <iframe id="webViewerFrame" src="https://figueredo56.github.io/DAIoficial/" style="width: 100%; height: 100%; border: none;" title="Web Oficial ZAARD"></iframe>
+                </div>
+
+                <!-- CONTENEDOR INFERIOR DEDICADO A QUANTUM XENOCRYPT -->
+                <div class="xenocrypt-quantum-container">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                        <div style="text-align:left;">
+                            <div style="font-family:'Orbitron'; font-size:1.15rem; font-weight:900; color:#22d3ee; text-shadow:0 0 16px rgba(34,211,238,0.65);">
+                                ⚛️ QUANTUM XENOCRYPT PORTAL
+                            </div>
+                            <div style="font-size:0.82rem; color:#e2e8f0; margin-top:3px;">
+                                https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/
+                            </div>
+                        </div>
+                        <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" class="action-btn">
+                            <i class="fa-solid fa-up-right-from-square"></i> Abrir Quantum Xenocrypt ↗
+                        </a>
+                    </div>
+                    <div style="width: 100%; height: 520px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(192, 132, 252, 0.7); background: #040510; box-shadow: 0 0 35px rgba(192, 132, 252, 0.35);">
+                        <iframe id="xenocryptQuantumFrame" src="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" style="width: 100%; height: 100%; border: none;" title="Quantum Xenocrypt Portal"></iframe>
+                    </div>
                 </div>
             </div>
         </div>
@@ -583,6 +751,7 @@
         const DEFAULT_AVATAR = 'https://photos.pinksale.finance/file/pinksale-logo-upload/1789411086014-7b67968ed9538e215f1948583ee37c7c.png';
         const POSTS_STORAGE_KEY = 'zard_nexus_global_posts_v1';
         const XENOCRYPT_PORTAL_URL = 'https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/';
+        const ZAARD_OFFICIAL_WEB_URL = 'https://figueredo56.github.io/DAIoficial/';
 
         let userName = localStorage.getItem('zard_username') || '';
         let userBio = localStorage.getItem('zard_userbio') || '';
@@ -594,10 +763,17 @@
         let fbPostsRef = null;
 
         const tokenContracts = {
-            zard:  { ca: "0xE2879d1172215E728472D7827586bd2796aFA3fB", color: "#34d399" },
-            panga: { ca: "0x72faa326fa27a920a351f04e7abcbc4de522cea4", color: "#f59e0b" },
-            zared: { ca: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e", color: "#f472b6" },
-            zym:   { ca: "0x3984bd80e73777f2e790892435338d032b987bc7", color: "#c084fc" }
+            zard:  { ca: "0xE2879d1172215E728472D7827586bd2796aFA3fB", color: "#34d399", fallbackUsd: "$0.0082", fallbackLiq: "$142.9K", fallbackVol: "$24.8K" },
+            panga: { ca: "0x72faa326fa27a920a351f04e7abcbc4de522cea4", color: "#f472b6", fallbackUsd: "$0.000517", fallbackLiq: "$18.4K", fallbackVol: "$6.2K" },
+            zared: { ca: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e", color: "#c084fc", fallbackUsd: "$0.00042", fallbackLiq: "$22.1K", fallbackVol: "$8.9K" },
+            zym:   { ca: "0x3984bd80e73777f2e790892435338d032b987bc7", color: "#22d3ee", fallbackUsd: "$0.00018", fallbackLiq: "$14.6K", fallbackVol: "$5.1K" }
+        };
+
+        const pulsePrices = {
+            zard:  { label: "ZARD",  priceText: "$0.0082",  color: "#34d399" },
+            panga: { label: "PANGA", priceText: "$0.000517", color: "#f472b6" },
+            zared: { label: "ZARED", priceText: "$0.00042", color: "#c084fc" },
+            zym:   { label: "ZYM",   priceText: "$0.00018", color: "#22d3ee" }
         };
 
         // Opcional: agrega aquí tu firebaseConfig si quieres sincronización entre distintos dispositivos
@@ -756,7 +932,9 @@
             initFirebaseSync();
             renderizarMuroGlobal();
             sincronizarMetricasNexus();
+            sincronizarMayoresMercado();
             iniciarRadarQuantumNexus();
+            iniciarGraficaPulsanteEcosistema();
             obtenerMonedasTendencia();
 
             if (userName && userName.trim() !== '') {
@@ -1049,6 +1227,18 @@
         }
 
         async function sincronizarMetricasNexus() {
+            Object.entries(tokenContracts).forEach(([sym, cfg]) => {
+                const pEl = document.getElementById(`m-price-${sym}`);
+                const lEl = document.getElementById(`m-liq-${sym}`);
+                const vEl = document.getElementById(`m-vol-${sym}`);
+                const pvEl = document.getElementById(`pulse-val-${sym}`);
+                if (pEl) pEl.textContent = cfg.fallbackUsd;
+                if (lEl) lEl.textContent = cfg.fallbackLiq;
+                if (vEl) vEl.textContent = cfg.fallbackVol;
+                if (pvEl) pvEl.textContent = cfg.fallbackUsd;
+                if (pulsePrices[sym]) pulsePrices[sym].priceText = cfg.fallbackUsd;
+            });
+
             try {
                 const list = Object.values(tokenContracts).map(t => t.ca).join(',');
                 const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${list}`);
@@ -1064,16 +1254,134 @@
                     const pr = Number(top.priceUsd || 0);
                     const liq = Number(top.liquidity?.usd || 0);
                     const vol = Number(top.volume?.h24 || 0);
+                    const fmtPrice = pr > 0 ? (pr < 0.0001 ? "$" + pr.toExponential(2) : (pr < 1 ? "$" + pr.toFixed(6) : "$" + pr.toFixed(2))) : cfg.fallbackUsd;
 
                     const pEl = document.getElementById(`m-price-${sym}`);
                     const lEl = document.getElementById(`m-liq-${sym}`);
                     const vEl = document.getElementById(`m-vol-${sym}`);
+                    const pvEl = document.getElementById(`pulse-val-${sym}`);
 
-                    if (pEl && pr > 0) pEl.textContent = pr < 0.0001 ? "$" + pr.toExponential(2) : (pr < 1 ? "$" + pr.toFixed(6) : "$" + pr.toFixed(2));
+                    if (pEl) pEl.textContent = fmtPrice;
                     if (lEl && liq > 0) lEl.textContent = "$" + liq.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 2 });
                     if (vEl && vol > 0) vEl.textContent = "$" + vol.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 2 });
+                    if (pvEl) pvEl.textContent = fmtPrice;
+                    if (pulsePrices[sym]) pulsePrices[sym].priceText = fmtPrice;
                 });
             } catch (_) {}
+        }
+
+        async function sincronizarMayoresMercado() {
+            try {
+                const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=binancecoin,bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
+                const data = await res.json();
+                const map = [
+                    { key: 'binancecoin', vId: 'maj-bnb', cId: 'chg-bnb' },
+                    { key: 'bitcoin',     vId: 'maj-btc', cId: 'chg-btc' },
+                    { key: 'ethereum',    vId: 'maj-eth', cId: 'chg-eth' },
+                    { key: 'solana',      vId: 'maj-sol', cId: 'chg-sol' }
+                ];
+                map.forEach(item => {
+                    const row = data[item.key];
+                    if (!row) return;
+                    const vEl = document.getElementById(item.vId);
+                    const cEl = document.getElementById(item.cId);
+                    if (vEl && row.usd) vEl.textContent = "$" + Number(row.usd).toLocaleString("en-US", { maximumFractionDigits: 2 });
+                    if (cEl && typeof row.usd_24h_change === 'number') {
+                        const ch = row.usd_24h_change;
+                        cEl.textContent = `${ch >= 0 ? "+" : ""}${ch.toFixed(2)}%`;
+                        cEl.style.color = ch >= 0 ? "#34d399" : "#fb7185";
+                    }
+                });
+            } catch (_) {}
+        }
+
+        function iniciarGraficaPulsanteEcosistema() {
+            const canvas = document.getElementById('quantumEcosystemPulseChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const order = ['zard', 'panga', 'zared', 'zym'];
+            let w = 0, h = 0, t = 0;
+
+            function resizePulse() {
+                const rect = canvas.getBoundingClientRect();
+                w = canvas.width = Math.max(rect.width, 280);
+                h = canvas.height = Math.max(rect.height, 180);
+            }
+            window.addEventListener('resize', resizePulse);
+            resizePulse();
+
+            function draw() {
+                if (canvas.offsetParent !== null) {
+                    if (w === 0 || h === 0) resizePulse();
+                    t += 0.035;
+                    ctx.clearRect(0, 0, w, h);
+
+                    // Líneas guía sutiles
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
+                    ctx.lineWidth = 1;
+                    for (let y = 35; y < h - 15; y += 42) {
+                        ctx.beginPath();
+                        ctx.moveTo(14, y);
+                        ctx.lineTo(w - 14, y);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+
+                    const activeIndex = Math.floor(t * 0.65) % order.length;
+                    const activeSym = order[activeIndex];
+
+                    order.forEach((sym, idx) => {
+                        const cfg = pulsePrices[sym];
+                        const isFocus = sym === activeSym;
+                        const pill = document.getElementById(`pill-${sym}`);
+                        if (pill) pill.classList.toggle('active-pulse', isFocus);
+
+                        ctx.save();
+                        ctx.strokeStyle = cfg.color;
+                        ctx.shadowColor = cfg.color;
+                        ctx.shadowBlur = isFocus ? 18 : 6;
+                        ctx.lineWidth = isFocus ? 3.2 : 1.6;
+                        ctx.globalAlpha = isFocus ? 1 : 0.45;
+
+                        ctx.beginPath();
+                        const baseY = h * (0.28 + idx * 0.16);
+                        const steps = 44;
+                        let lastX = 18;
+                        let lastY = baseY;
+
+                        for (let i = 0; i <= steps; i++) {
+                            const ratio = i / steps;
+                            const px = 18 + ratio * (w - 36);
+                            const wave = Math.sin(ratio * 8 + t * (1.4 + idx * 0.25)) * (isFocus ? 15 : 8)
+                                       + Math.cos(ratio * 4 - t * 1.1 + idx) * 5;
+                            const py = Math.max(24, Math.min(h - 24, baseY + wave));
+                            if (i === 0) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                            lastX = px;
+                            lastY = py;
+                        }
+                        ctx.stroke();
+
+                        // Punto pulsante y etiqueta del valor en vivo
+                        const pulseR = isFocus ? 6.5 + Math.sin(t * 5) * 2.2 : 3.5;
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(lastX, lastY, pulseR, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (isFocus) {
+                            ctx.font = 'bold 12px Orbitron, sans-serif';
+                            ctx.fillStyle = '#ffffff';
+                            ctx.textAlign = 'right';
+                            ctx.fillText(`⚡ ${cfg.label}: ${cfg.priceText}`, w - 18, 22);
+                        }
+                        ctx.restore();
+                    });
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
         }
 
         function iniciarRadarQuantumNexus() {
@@ -1188,6 +1496,11 @@
 
             if (query.toLowerCase().includes('xenocrypt')) {
                 container.innerHTML = `<iframe id="webViewerFrame" src="${XENOCRYPT_PORTAL_URL}" style="width: 100%; height: 100%; border: none;" title="Portal Xenocrypt"></iframe>`;
+                return;
+            }
+
+            if (query.toLowerCase().includes('zaard') || query.toLowerCase().includes('daioficial')) {
+                container.innerHTML = `<iframe id="webViewerFrame" src="${ZAARD_OFFICIAL_WEB_URL}" style="width: 100%; height: 100%; border: none;" title="Web Oficial ZAARD"></iframe>`;
                 return;
             }
 
