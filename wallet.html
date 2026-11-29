@@ -23,12 +23,13 @@
         :root {
             --bg-deep: #05020a;
             --bg-card: rgba(22, 12, 45, 0.95);
-            --border-glow: rgba(168, 85, 247, 0.6);
+            --border-glow: rgba(168, 85, 247, 0.65);
             --neon-purple: #c084fc;
             --neon-blue: #22d3ee;
             --neon-pink: #f472b6;
             --neon-green: #34d399;
             --neon-red: #fb7185;
+            --neon-gold: #f59e0b;
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
         }
@@ -40,13 +41,16 @@
             color: var(--text-main);
             min-height: 100vh;
             overflow-x: hidden;
-            background-image: radial-gradient(circle at 50% 10%, #2e1065 0%, var(--bg-deep) 75%);
+            background-image:
+                radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.16), transparent 45%),
+                radial-gradient(circle at 80% 10%, rgba(244, 114, 182, 0.16), transparent 45%),
+                radial-gradient(circle at 50% 10%, #2e1065 0%, var(--bg-deep) 78%);
         }
 
         /* PANTALLA DE BIENVENIDA CON FONDO ÉPICO */
         #welcome-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(3, 1, 7, 0.88), rgba(12, 6, 26, 0.92)), 
+            background: linear-gradient(rgba(3, 1, 7, 0.86), rgba(12, 6, 26, 0.92)),
                         url('https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png');
             background-size: cover; background-position: center;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -54,30 +58,37 @@
         }
         #welcome-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
         .welcome-logo {
-            width: 130px; height: 130px; border-radius: 50%; border: 3px solid var(--neon-blue);
-            box-shadow: 0 0 50px var(--neon-purple), inset 0 0 30px var(--neon-blue);
-            animation: majesticPulse 2.5s infinite alternate; margin-bottom: 15px; object-fit: cover; background: #0c061a;
+            width: 132px; height: 132px; border-radius: 50%; border: 3px solid var(--neon-blue);
+            box-shadow: 0 0 55px var(--neon-purple), 0 0 85px rgba(34, 211, 238, 0.5), inset 0 0 30px var(--neon-blue);
+            animation: majesticPulse 2.2s infinite alternate; margin-bottom: 15px; object-fit: cover; background: #0c061a;
         }
         .welcome-title {
-            font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900;
-            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            font-family: 'Orbitron', sans-serif; font-size: 1.9rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-green), var(--neon-purple), var(--neon-pink));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 3px; margin-bottom: 10px;
+            filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
         }
         .profile-input {
-            background: rgba(30, 15, 60, 0.9); border: 2px solid var(--neon-blue); padding: 12px 18px;
+            background: rgba(30, 15, 60, 0.92); border: 2px solid var(--neon-blue); padding: 12px 18px;
             border-radius: 12px; color: #fff; font-size: 1rem; outline: none; margin-bottom: 12px; width: 100%; max-width: 340px; text-align: center;
-            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
         }
         .enter-btn {
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue)); color: #fff; border: none;
-            padding: 12px 35px; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1rem;
-            border-radius: 35px; cursor: pointer; box-shadow: 0 0 30px rgba(34, 211, 238, 0.5); transition: 0.3s; text-transform: uppercase; margin-top: 10px;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue), var(--neon-green)); color: #fff; border: none;
+            padding: 13px 38px; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1rem;
+            border-radius: 35px; cursor: pointer; box-shadow: 0 0 35px rgba(34, 211, 238, 0.65), 0 0 55px rgba(192, 132, 252, 0.4); transition: 0.3s; text-transform: uppercase; margin-top: 10px;
         }
-        .enter-btn:hover { transform: scale(1.08); box-shadow: 0 0 50px var(--neon-purple); }
+        .enter-btn:hover { transform: scale(1.08); box-shadow: 0 0 55px var(--neon-green), 0 0 35px var(--neon-blue); }
 
         @keyframes majesticPulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 30px var(--neon-purple); }
-            100% { transform: scale(1.05); box-shadow: 0 0 60px var(--neon-blue); }
+            0% { transform: scale(0.95); box-shadow: 0 0 35px var(--neon-purple); }
+            100% { transform: scale(1.06); box-shadow: 0 0 65px var(--neon-blue), 0 0 90px rgba(52, 211, 153, 0.4); }
+        }
+
+        @keyframes quantumPulse {
+            0% { box-shadow: 0 0 22px rgba(34, 211, 238, 0.35), 0 0 45px rgba(192, 132, 252, 0.18); }
+            50% { box-shadow: 0 0 36px rgba(52, 211, 153, 0.55), 0 0 70px rgba(34, 211, 238, 0.32); }
+            100% { box-shadow: 0 0 26px rgba(244, 114, 182, 0.45), 0 0 55px rgba(192, 132, 252, 0.25); }
         }
 
         .app-container { max-width: 1350px; margin: 0 auto; padding: 20px; display: none; padding-bottom: 80px; }
@@ -87,25 +98,26 @@
             display: flex; justify-content: space-between; align-items: center;
             background: var(--bg-card); border: 2px solid var(--border-glow);
             padding: 15px 25px; border-radius: 16px; backdrop-filter: blur(12px);
-            margin-bottom: 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6); flex-wrap: wrap; gap: 15px;
+            margin-bottom: 15px; box-shadow: 0 8px 36px rgba(0, 0, 0, 0.65), 0 0 35px rgba(34, 211, 238, 0.2); flex-wrap: wrap; gap: 15px;
+            animation: quantumPulse 3.6s infinite ease-in-out;
         }
         .brand-box { display: flex; align-items: center; gap: 15px; }
         .brand-box img {
-            width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--neon-blue);
-            box-shadow: 0 0 15px var(--neon-purple); object-fit: cover; background: #0c061a;
+            width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-purple), 0 0 30px rgba(34, 211, 238, 0.5); object-fit: cover; background: #0c061a;
         }
-        .brand-box h1 { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; color: var(--neon-blue); }
-        .brand-box p { font-size: 0.8rem; color: var(--text-muted); }
+        .brand-box h1 { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; color: var(--neon-blue); text-shadow: 0 0 14px rgba(34, 211, 238, 0.55); }
+        .brand-box p { font-size: 0.82rem; color: var(--text-muted); }
 
         .controls-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
         select, .wallet-btn {
-            background: rgba(30, 15, 60, 0.9); color: var(--text-main); border: 2px solid var(--border-glow);
+            background: rgba(30, 15, 60, 0.92); color: var(--text-main); border: 2px solid var(--border-glow);
             padding: 10px 16px; border-radius: 10px; font-size: 0.95rem; outline: none; cursor: pointer; transition: 0.3s;
-            font-weight: 600; box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+            font-weight: 600; box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
         }
-        select:hover, .wallet-btn:hover { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(34, 211, 238, 0.4); }
+        select:hover, .wallet-btn:hover { border-color: var(--neon-blue); box-shadow: 0 0 20px rgba(34, 211, 238, 0.5); }
         .wallet-btn {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.4), rgba(34, 211, 238, 0.4));
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(34, 211, 238, 0.5));
             color: #fff; font-family: 'Orbitron', sans-serif;
         }
         .disconnect-btn {
@@ -116,64 +128,97 @@
         /* NAVEGACIÓN PESTAÑAS */
         .tabs-nav { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 25px; }
         .tab-btn, .tab-link {
-            background: rgba(25, 12, 50, 0.9); border: 2px solid rgba(168, 85, 247, 0.5); color: var(--text-muted);
+            background: rgba(25, 12, 50, 0.92); border: 2px solid rgba(168, 85, 247, 0.55); color: var(--text-muted);
             padding: 12px 18px; border-radius: 12px; font-family: 'Orbitron', sans-serif; font-size: 0.82rem;
             white-space: nowrap; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.2); font-weight: 700;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.25); font-weight: 700;
         }
-        .tab-btn:hover, .tab-link:hover { border-color: var(--neon-blue); color: var(--neon-blue); transform: translateY(-2px); }
+        .tab-btn:hover, .tab-link:hover { border-color: var(--neon-blue); color: var(--neon-blue); transform: translateY(-2px); box-shadow: 0 0 24px rgba(34, 211, 238, 0.45); }
         .tab-btn.active {
-            background: rgba(34, 211, 238, 0.2); color: #fff; border-color: var(--neon-blue);
-            box-shadow: 0 0 25px rgba(34, 211, 238, 0.5); font-weight: 900;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(52, 211, 153, 0.2)); color: #fff; border-color: var(--neon-blue);
+            box-shadow: 0 0 28px rgba(34, 211, 238, 0.65), 0 0 40px rgba(52, 211, 153, 0.25); font-weight: 900;
+        }
+        .tab-link.xenocrypt-link {
+            border-color: rgba(34, 211, 238, 0.75);
+            color: var(--neon-blue);
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(192, 132, 252, 0.18));
         }
 
         .tab-content { display: none; animation: fadeIn 0.3s ease; }
         .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
         /* TARJETAS Y COMPONENTES */
         .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
         .fin-card {
             background: var(--bg-card); border: 2px solid var(--border-glow);
             border-radius: 16px; padding: 24px; backdrop-filter: blur(12px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(34, 211, 238, 0.16); margin-bottom: 20px;
         }
         .fin-card h3 {
             font-family: 'Orbitron', sans-serif; font-size: 1.1rem;
-            color: var(--neon-blue); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; text-shadow: 0 0 10px rgba(34,211,238,0.4);
+            color: var(--neon-blue); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; text-shadow: 0 0 12px rgba(34,211,238,0.5);
         }
         .square-input-box {
-            width: 100%; background: rgba(15, 8, 30, 0.95); border: 2px solid var(--border-glow);
+            width: 100%; background: rgba(15, 8, 30, 0.96); border: 2px solid var(--border-glow);
             border-radius: 12px; padding: 14px; color: #fff; height: 90px;
             outline: none; resize: none; font-size: 1rem; margin-bottom: 12px;
         }
-        .square-input-box:focus { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(34,211,238,0.3); }
+        .square-input-box:focus { border-color: var(--neon-blue); box-shadow: 0 0 18px rgba(34,211,238,0.4); }
         .file-upload-label {
-            display: inline-block; background: rgba(168, 85, 247, 0.25);
+            display: inline-block; background: rgba(168, 85, 247, 0.28);
             border: 2px dashed var(--neon-purple); color: #fff;
             padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
         }
         .action-btn {
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue), var(--neon-green));
             color: #fff; border: none; padding: 10px 25px; border-radius: 12px;
-            font-family: 'Orbitron', sans-serif; font-weight: bold; cursor: pointer;
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); transition: 0.3s;
+            font-family: 'Orbitron', sans-serif; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 0 24px rgba(168, 85, 247, 0.6), 0 0 36px rgba(34, 211, 238, 0.35); transition: 0.3s;
         }
-        .action-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--neon-blue); }
+        .action-btn:hover { transform: scale(1.05); box-shadow: 0 0 36px var(--neon-blue), 0 0 45px var(--neon-green); }
 
         /* MURO DE PUBLICACIONES */
         .post-card {
-            background: rgba(15, 8, 30, 0.95); border: 2px solid rgba(168, 85, 247, 0.4);
-            border-radius: 14px; padding: 22px; margin-top: 18px; box-shadow: 0 4px 25px rgba(0,0,0,0.7);
+            background: rgba(15, 8, 30, 0.96); border: 2px solid rgba(168, 85, 247, 0.5);
+            border-radius: 14px; padding: 22px; margin-top: 18px; box-shadow: 0 4px 28px rgba(0,0,0,0.75), 0 0 22px rgba(34, 211, 238, 0.14);
         }
         .post-text-content {
             margin-top: 15px; font-size: 1.15rem; color: #ffffff; line-height: 1.6; word-break: break-word; font-weight: 600;
         }
         .post-media-container {
-            display: flex; justify-content: center; align-items: center; width: 100%; margin-top: 16px; background: #030107; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: center; align-items: center; width: 100%; margin-top: 16px; background: #030107; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12);
         }
         .post-card img, .post-card video {
             max-width: 100%; max-height: 500px; width: auto; height: auto; object-fit: contain; display: block; margin: 0 auto;
+        }
+
+        /* QUANTUM TELEMETRY & BUBBLE RADAR EN TOKENS */
+        .quantum-token-box {
+            margin-top: 14px;
+            background: rgba(8, 5, 20, 0.94);
+            border: 1.5px solid rgba(34, 211, 238, 0.45);
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: inset 0 0 18px rgba(192, 132, 252, 0.12);
+        }
+        .quantum-top-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+            font-family: 'Orbitron', sans-serif; font-size: 0.72rem; color: var(--neon-blue); margin-bottom: 10px;
+        }
+        .quantum-metrics-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
+        }
+        .q-stat {
+            background: rgba(24, 12, 52, 0.9); border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 8px; padding: 7px 8px; text-align: center;
+        }
+        .q-stat span { display: block; font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
+        .q-stat strong { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #fff; }
+        .nexus-bubble-canvas {
+            width: 100%; height: 118px; border-radius: 9px;
+            background: radial-gradient(circle at center, rgba(34, 211, 238, 0.15), rgba(4, 2, 12, 0.98) 78%);
+            border: 1px solid rgba(192, 132, 252, 0.35); display: block;
         }
 
         /* MODAL WALLET */
@@ -183,14 +228,14 @@
         }
         .modal-box {
             background: #0c061a; border: 2px solid var(--neon-blue); padding: 30px;
-            border-radius: 20px; width: 90%; max-width: 420px; text-align: center; box-shadow: 0 0 40px var(--neon-purple);
+            border-radius: 20px; width: 90%; max-width: 420px; text-align: center; box-shadow: 0 0 50px var(--neon-purple), 0 0 70px rgba(34, 211, 238, 0.35);
         }
         .wallet-option {
             background: rgba(25, 12, 50, 0.9); border: 2px solid var(--border-glow);
             color: #fff; padding: 15px; border-radius: 12px; margin: 12px 0; cursor: pointer;
             font-family: 'Orbitron', sans-serif; font-weight: bold; display: flex; align-items: center; gap: 15px; transition: 0.3s;
         }
-        .wallet-option:hover { border-color: var(--neon-blue); background: rgba(34, 211, 238, 0.15); box-shadow: 0 0 15px rgba(34,211,238,0.3); }
+        .wallet-option:hover { border-color: var(--neon-blue); background: rgba(34, 211, 238, 0.15); box-shadow: 0 0 18px rgba(34,211,238,0.38); }
     </style>
 </head>
 <body dir="ltr">
@@ -200,7 +245,7 @@
         <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1789411086014-7b67968ed9538e215f1948583ee37c7c.png" alt="ZARD Logo" class="welcome-logo">
         <div class="welcome-title">ZARD INNOVATION</div>
         <div class="welcome-sub" style="color:var(--text-muted); margin-bottom:15px; font-size:0.9rem;" data-i18n="welcomeSub">Configura tu Perfil Web3 Exclusivo</div>
-        
+
         <input type="text" id="userInputName" class="profile-input" placeholder="Tu Nombre o Alias (ej: @ZAARD_ALX)" onkeydown="if(event.key==='Enter') entrarNexus()">
         <input type="text" id="userBioInput" class="profile-input" maxlength="100" placeholder="Breve descripción (máx 100 carácteres)" onkeydown="if(event.key==='Enter') entrarNexus()">
 
@@ -226,7 +271,7 @@
 
     <!-- APLICACIÓN PRINCIPAL -->
     <div class="app-container" id="main-app">
-        
+
         <!-- CABECERA PRINCIPAL -->
         <header>
             <div class="brand-box">
@@ -255,8 +300,9 @@
         <div class="tabs-nav">
             <button type="button" class="tab-btn active" onclick="cambiarPestana(event, 'tab-square')"><i class="fa-solid fa-comments"></i> <span data-i18n="tabSquare">Square</span></button>
             <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-muro')"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="tabMuro">Muro & Rastreo</span></button>
-            <a href="https://figueredo56.github.io/index.html/?img=zaard" target="_blank" class="tab-link"><i class="fa-solid fa-shield-halved"></i> ZAARD FINANCE</a>
-            <a href="https://figueredo56.github.io/zaard-tracker/" target="_blank" class="tab-link"><i class="fa-solid fa-chart-line"></i> <span data-i18n="tabTracker">Tracker & Velas</span></a>
+            <a href="https://figueredo56.github.io/index.html/?img=zaard" target="_blank" rel="noopener noreferrer" class="tab-link"><i class="fa-solid fa-shield-halved"></i> ZAARD FINANCE</a>
+            <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" class="tab-link xenocrypt-link"><i class="fa-solid fa-atom"></i> Portal Xenocrypt ↗</a>
+            <a href="https://figueredo56.github.io/zaard-tracker/" target="_blank" rel="noopener noreferrer" class="tab-link"><i class="fa-solid fa-chart-line"></i> <span data-i18n="tabTracker">Tracker & Velas</span></a>
             <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-coins')"><i class="fa-solid fa-coins"></i> <span data-i18n="tabCoins">Monedas & Tokens</span></button>
             <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-balance')"><i class="fa-solid fa-wallet"></i> <span data-i18n="tabBalance">Mi Balance</span></button>
             <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-browser')"><i class="fa-solid fa-globe"></i> <span data-i18n="tabBrowser">Buscador Web3</span></button>
@@ -269,7 +315,7 @@
             <div class="fin-card">
                 <h3><i class="fa-solid fa-pen-nib"></i> <span data-i18n="createPostTitle">Crear Publicación en Square</span></h3>
                 <textarea id="postText" class="square-input-box" data-i18n-placeholder="postPlaceholder" placeholder="¿Qué está pasando en el ecosistema ZARD? Comparte tu análisis o meme..."></textarea>
-                
+
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
                     <label class="file-upload-label">
                         <i class="fa-solid fa-photo-film"></i> <span data-i18n="attachMedia">Adjuntar Multimedia</span> <input type="file" id="postMediaFile" accept="image/*,video/*" style="display: none;" onchange="verMediaSeleccionada(event)">
@@ -289,92 +335,134 @@
         <!-- PESTAÑA 2: MURO & RASTREO                               -->
         <!-- ======================================================= -->
         <div id="tab-muro" class="tab-content">
-            <div class="section" style="position: relative; overflow: hidden; border: 2px solid rgba(168, 85, 247, 0.6); box-shadow: 0 0 50px rgba(139, 92, 246, 0.4), inset 0 0 30px rgba(244, 114, 182, 0.15); background: linear-gradient(135deg, rgba(15, 8, 30, 0.98), rgba(30, 10, 45, 0.95)); padding: 30px; border-radius: 20px; margin-bottom: 40px; backdrop-filter: blur(12px);">
-                
-                <div style="text-align: center; margin-bottom: 35px;">
-                    <h2 style="font-family: 'Orbitron', sans-serif; background: linear-gradient(90deg, #f472b6, #c084fc, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2em; margin-bottom: 8px; text-shadow: 0 0 25px rgba(192, 132, 252, 0.5); letter-spacing: 1px;" data-i18n="rastreoTitle">
+            <div class="section" style="position: relative; overflow: hidden; border: 2px solid rgba(168, 85, 247, 0.65); box-shadow: 0 0 55px rgba(139, 92, 246, 0.45), inset 0 0 32px rgba(244, 114, 182, 0.16); background: linear-gradient(135deg, rgba(15, 8, 30, 0.98), rgba(30, 10, 45, 0.95)); padding: 30px; border-radius: 20px; margin-bottom: 40px; backdrop-filter: blur(12px);">
+
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <h2 style="font-family: 'Orbitron', sans-serif; background: linear-gradient(90deg, #22d3ee, #f472b6, #c084fc, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 2em; margin-bottom: 8px; text-shadow: 0 0 25px rgba(192, 132, 252, 0.5); letter-spacing: 1px;" data-i18n="rastreoTitle">
                         ⚡ NEXUS WEB3: RASTREO MULTI-TOKEN EN VIVO
                     </h2>
-                    <p style="color: #cbd5e1; font-size: 0.92em; letter-spacing: 3px; text-transform: uppercase; font-family: 'Orbitron', sans-serif;">
-                        ZARD • PANGA • ZARED • ZYM Real-Time Analytics & Order Books
+                    <p style="color: #cbd5e1; font-size: 0.92em; letter-spacing: 3px; text-transform: uppercase; font-family: 'Orbitron', sans-serif; margin-bottom: 16px;">
+                        ZARD • PANGA • ZARED • ZYM Real-Time Analytics & Quantum Telemetry
                     </p>
+                    <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" class="action-btn">
+                        <i class="fa-solid fa-atom"></i> Abrir Portal Xenocrypt ↗
+                    </a>
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; margin-bottom: 30px;">
                     <!-- ZARD -->
-                    <div style="background: rgba(20, 10, 40, 0.95); border: 2px solid rgba(52, 211, 153, 0.5); border-radius: 16px; padding: 20px; box-shadow: 0 0 25px rgba(52,211,153,0.15);">
+                    <div style="background: rgba(20, 10, 40, 0.95); border: 2px solid rgba(52, 211, 153, 0.55); border-radius: 16px; padding: 20px; box-shadow: 0 0 28px rgba(52,211,153,0.2);">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
                             <div style="display: flex; align-items: center; gap: 12px;">
-                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #34d399; box-shadow: 0 0 15px rgba(52,211,153,0.6);">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" alt="ZARD" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #34d399; box-shadow: 0 0 18px rgba(52,211,153,0.7);">
                                 <div>
                                     <h3 style="font-family: 'Orbitron', sans-serif; color: #34d399; font-size: 1.15em; margin: 0;">ZARD / BNB</h3>
-                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0xE287...3fB</span>
+                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0xE2879d1172215E728472D7827586bd2796aFA3fB</span>
                                 </div>
                             </div>
                             <button type="button" onclick="recargarIframe('iframeZard')" style="background:rgba(52,211,153,0.2); border:1px solid #34d399; color:#34d399; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.75rem;"><i class="fa-solid fa-rotate"></i></button>
                         </div>
-                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 15px;">
+                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 12px;">
                             <iframe id="iframeZard" src="https://dexscreener.com/bsc/0xE2879d1172215E728472D7827586bd2796aFA3fB?embed=1&theme=dark&trades=0" style="width: 100%; height: 100%; border: none;" title="ZARD"></iframe>
                         </div>
-                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 10px; padding: 12px; text-align: center;">
-                            <a href="https://pancakeswap.finance/swap?outputCurrency=0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" style="display: block; width: 100%; background: rgba(52, 211, 153, 0.2); border: 1px solid rgba(52, 211, 153, 0.6); color: #34d399; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
+                        <div class="quantum-token-box">
+                            <div class="quantum-top-row"><span>⚡ QUANTUM BUBBLE RADAR</span><span>ZARD</span></div>
+                            <div class="quantum-metrics-grid">
+                                <div class="q-stat"><span>Precio</span><strong id="m-price-zard">$--</strong></div>
+                                <div class="q-stat"><span>Liquidez</span><strong id="m-liq-zard">$--</strong></div>
+                                <div class="q-stat"><span>Vol 24h</span><strong id="m-vol-zard">$--</strong></div>
+                            </div>
+                            <canvas class="nexus-bubble-canvas" data-sym="zard"></canvas>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 10px; padding: 12px; text-align: center; margin-top: 12px;">
+                            <a href="https://pancakeswap.finance/swap?outputCurrency=0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; background: rgba(52, 211, 153, 0.2); border: 1px solid rgba(52, 211, 153, 0.6); color: #34d399; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
                         </div>
                     </div>
+
                     <!-- PANGA -->
-                    <div style="background: rgba(20, 10, 40, 0.95); border: 2px solid rgba(245, 158, 11, 0.5); border-radius: 16px; padding: 20px; box-shadow: 0 0 25px rgba(245,158,11,0.15);">
+                    <div style="background: rgba(20, 10, 40, 0.95); border: 2px solid rgba(245, 158, 11, 0.55); border-radius: 16px; padding: 20px; box-shadow: 0 0 28px rgba(245,158,11,0.2);">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
                             <div style="display: flex; align-items: center; gap: 12px;">
-                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b; box-shadow: 0 0 15px rgba(245,158,11,0.6);">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #f59e0b; box-shadow: 0 0 18px rgba(245,158,11,0.7);">
                                 <div>
                                     <h3 style="font-family: 'Orbitron', sans-serif; color: #f59e0b; font-size: 1.15em; margin: 0;">PANGA / BNB</h3>
-                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0x4a6c...366e</span>
+                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0x72faa326fa27a920a351f04e7abcbc4de522cea4</span>
                                 </div>
                             </div>
                             <button type="button" onclick="recargarIframe('iframePanga')" style="background:rgba(245,158,11,0.2); border:1px solid #f59e0b; color:#f59e0b; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.75rem;"><i class="fa-solid fa-rotate"></i></button>
                         </div>
-                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 15px;">
-                            <iframe id="iframePanga" src="https://dexscreener.com/bsc/0x4a6c3ea9e7132ad217c31f8252119f08c801366e?embed=1&theme=dark&trades=0" style="width: 100%; height: 100%; border: none;" title="PANGA"></iframe>
+                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 12px;">
+                            <iframe id="iframePanga" src="https://dexscreener.com/bsc/0x72faa326fa27a920a351f04e7abcbc4de522cea4?embed=1&theme=dark&trades=0" style="width: 100%; height: 100%; border: none;" title="PANGA"></iframe>
                         </div>
-                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; padding: 12px; text-align: center;">
-                            <a href="https://pancakeswap.finance/swap?outputCurrency=0x4a6c3ea9e7132ad217c31f8252119f08c801366e" target="_blank" style="display: block; width: 100%; background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.6); color: #f59e0b; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
+                        <div class="quantum-token-box">
+                            <div class="quantum-top-row"><span>⚡ QUANTUM BUBBLE RADAR</span><span>PANGA</span></div>
+                            <div class="quantum-metrics-grid">
+                                <div class="q-stat"><span>Precio</span><strong id="m-price-panga">$--</strong></div>
+                                <div class="q-stat"><span>Liquidez</span><strong id="m-liq-panga">$--</strong></div>
+                                <div class="q-stat"><span>Vol 24h</span><strong id="m-vol-panga">$--</strong></div>
+                            </div>
+                            <canvas class="nexus-bubble-canvas" data-sym="panga"></canvas>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 10px; padding: 12px; text-align: center; margin-top: 12px;">
+                            <a href="https://pancakeswap.finance/swap?outputCurrency=0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.6); color: #f59e0b; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
                         </div>
                     </div>
+
                     <!-- ZARED -->
-                    <div style="background: rgba(25, 10, 40, 0.95); border: 2px solid rgba(244, 114, 182, 0.6); border-radius: 16px; padding: 20px; box-shadow: 0 0 30px rgba(244,114,182,0.2);">
+                    <div style="background: rgba(25, 10, 40, 0.95); border: 2px solid rgba(244, 114, 182, 0.65); border-radius: 16px; padding: 20px; box-shadow: 0 0 32px rgba(244,114,182,0.22);">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
                             <div style="display: flex; align-items: center; gap: 12px;">
-                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARED" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #f472b6; box-shadow: 0 0 15px rgba(244,114,182,0.7);">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARED" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #f472b6; box-shadow: 0 0 18px rgba(244,114,182,0.75);">
                                 <div>
                                     <h3 style="font-family: 'Orbitron', sans-serif; color: #f472b6; font-size: 1.15em; margin: 0;">ZARED / BNB</h3>
-                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0xfc2a...690e</span>
+                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0xfc2aca08fc64e51793c32e9088fc43a57d39690e</span>
                                 </div>
                             </div>
                             <button type="button" onclick="recargarIframe('iframeZared')" style="background:rgba(244,114,182,0.2); border:1px solid #f472b6; color:#f472b6; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.75rem;"><i class="fa-solid fa-rotate"></i></button>
                         </div>
-                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 15px;">
+                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 12px;">
                             <iframe id="iframeZared" src="https://dexscreener.com/bsc/0xfc2aca08fc64e51793c32e9088fc43a57d39690e?embed=1&theme=dark&trades=0" style="width: 100%; height: 100%; border: none;" title="ZARED"></iframe>
                         </div>
-                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(244, 114, 182, 0.4); border-radius: 10px; padding: 12px; text-align: center;">
-                            <a href="https://pancakeswap.finance/swap?outputCurrency=0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank" style="display: block; width: 100%; background: rgba(244, 114, 182, 0.2); border: 1px solid rgba(244, 114, 182, 0.6); color: #f472b6; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
+                        <div class="quantum-token-box">
+                            <div class="quantum-top-row"><span>⚡ QUANTUM BUBBLE RADAR</span><span>ZARED</span></div>
+                            <div class="quantum-metrics-grid">
+                                <div class="q-stat"><span>Precio</span><strong id="m-price-zared">$--</strong></div>
+                                <div class="q-stat"><span>Liquidez</span><strong id="m-liq-zared">$--</strong></div>
+                                <div class="q-stat"><span>Vol 24h</span><strong id="m-vol-zared">$--</strong></div>
+                            </div>
+                            <canvas class="nexus-bubble-canvas" data-sym="zared"></canvas>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(244, 114, 182, 0.4); border-radius: 10px; padding: 12px; text-align: center; margin-top: 12px;">
+                            <a href="https://pancakeswap.finance/swap?outputCurrency=0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; background: rgba(244, 114, 182, 0.2); border: 1px solid rgba(244, 114, 182, 0.6); color: #f472b6; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
                         </div>
                     </div>
+
                     <!-- ZYM -->
-                    <div style="background: rgba(25, 10, 40, 0.95); border: 2px solid rgba(192, 132, 252, 0.6); border-radius: 16px; padding: 20px; box-shadow: 0 0 30px rgba(192,132,252,0.2);">
+                    <div style="background: rgba(25, 10, 40, 0.95); border: 2px solid rgba(192, 132, 252, 0.65); border-radius: 16px; padding: 20px; box-shadow: 0 0 32px rgba(192,132,252,0.22);">
                         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
                             <div style="display: flex; align-items: center; gap: 12px;">
-                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #c084fc; box-shadow: 0 0 15px rgba(192,132,252,0.7);">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #c084fc; box-shadow: 0 0 18px rgba(192,132,252,0.75);">
                                 <div>
                                     <h3 style="font-family: 'Orbitron', sans-serif; color: #c084fc; font-size: 1.15em; margin: 0;">ZYM / BNB</h3>
-                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0x3984...7bc7</span>
+                                    <span style="font-size: 0.72em; color: #cbd5e1; word-break: break-all;">CA: 0x3984bd80e73777f2e790892435338d032b987bc7</span>
                                 </div>
                             </div>
                             <button type="button" onclick="recargarIframe('iframeZym')" style="background:rgba(192,132,252,0.2); border:1px solid #c084fc; color:#c084fc; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.75rem;"><i class="fa-solid fa-rotate"></i></button>
                         </div>
-                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 15px;">
+                        <div style="width: 100%; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); background: #000; margin-bottom: 12px;">
                             <iframe id="iframeZym" src="https://dexscreener.com/bsc/0x3984bd80e73777f2e790892435338d032b987bc7?embed=1&theme=dark&trades=0" style="width: 100%; height: 100%; border: none;" title="ZYM"></iframe>
                         </div>
-                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(192, 132, 252, 0.4); border-radius: 10px; padding: 12px; text-align: center;">
-                            <a href="https://pancakeswap.finance/swap?outputCurrency=0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank" style="display: block; width: 100%; background: rgba(192, 132, 252, 0.2); border: 1px solid rgba(192, 132, 252, 0.6); color: #c084fc; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
+                        <div class="quantum-token-box">
+                            <div class="quantum-top-row"><span>⚡ QUANTUM BUBBLE RADAR</span><span>ZYM</span></div>
+                            <div class="quantum-metrics-grid">
+                                <div class="q-stat"><span>Precio</span><strong id="m-price-zym">$--</strong></div>
+                                <div class="q-stat"><span>Liquidez</span><strong id="m-liq-zym">$--</strong></div>
+                                <div class="q-stat"><span>Vol 24h</span><strong id="m-vol-zym">$--</strong></div>
+                            </div>
+                            <canvas class="nexus-bubble-canvas" data-sym="zym"></canvas>
+                        </div>
+                        <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(192, 132, 252, 0.4); border-radius: 10px; padding: 12px; text-align: center; margin-top: 12px;">
+                            <a href="https://pancakeswap.finance/swap?outputCurrency=0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; background: rgba(192, 132, 252, 0.2); border: 1px solid rgba(192, 132, 252, 0.6); color: #c084fc; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.85em; font-weight: bold;" data-i18n="buyPancake">Comprar en PancakeSwap ↗</a>
                         </div>
                     </div>
                 </div>
@@ -389,122 +477,71 @@
             <div class="card-grid">
                 <div class="fin-card">
                     <h3><i class="fa-solid fa-coins"></i> <span data-i18n="ecosystemTokens">Tokens Oficiales del Ecosistema</span></h3>
-                    <div style="background: rgba(15,8,30,0.9); border: 2px solid rgba(52,211,153,0.5); border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+
+                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(52,211,153,0.55); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
                         <strong style="color: #34d399; font-family: 'Orbitron'; font-size:1.05rem;">ZARD Token</strong>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0; word-break: break-all;">CA: 0xE2879d1172215E728472D7827586bd2796aFA3fB</p>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0xE2879d1172215E728472D7827586bd2796aFA3fB</p>
+                        <a href="https://bscscan.com/token/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
                     </div>
-                    <div style="background: rgba(15,8,30,0.9); border: 2px solid rgba(245,158,11,0.5); border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+
+                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(245,158,11,0.55); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
                         <strong style="color: #f59e0b; font-family: 'Orbitron'; font-size:1.05rem;">PANGA Token</strong>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0; word-break: break-all;">CA: 0x4a6c3ea9e7132ad217c31f8252119f08c801366e</p>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0x72faa326fa27a920a351f04e7abcbc4de522cea4</p>
+                        <a href="https://bscscan.com/token/0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
                     </div>
-                    <div style="background: rgba(15,8,30,0.9); border: 2px solid rgba(244,114,182,0.5); border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+
+                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(244,114,182,0.55); border-radius: 12px; padding: 15px; margin-bottom: 14px;">
                         <strong style="color: #f472b6; font-family: 'Orbitron'; font-size:1.05rem;">ZARED Token</strong>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0; word-break: break-all;">CA: 0xfc2aca08fc64e51793c32e9088fc43a57d39690e</p>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0xfc2aca08fc64e51793c32e9088fc43a57d39690e</p>
+                        <a href="https://bscscan.com/token/0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
                     </div>
-                    <div style="background: rgba(15,8,30,0.9); border: 2px solid rgba(192,132,252,0.5); border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+
+                    <div style="background: rgba(15,8,30,0.92); border: 2px solid rgba(192,132,252,0.55); border-radius: 12px; padding: 15px;">
                         <strong style="color: #c084fc; font-family: 'Orbitron'; font-size:1.05rem;">ZYM Token</strong>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 6px 0; word-break: break-all;">CA: 0x3984bd80e73777f2e790892435338d032b987bc7</p>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); word-break: break-all; margin: 6px 0;">CA: 0x3984bd80e73777f2e790892435338d032b987bc7</p>
+                        <a href="https://bscscan.com/token/0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank" rel="noopener noreferrer" style="color: var(--neon-blue); font-size: 0.82rem; text-decoration: none; font-weight: bold;">BscScan ↗</a>
                     </div>
                 </div>
 
                 <div class="fin-card">
-                    <h3><i class="fa-solid fa-user-circle"></i> <span data-i18n="activeProfile">Tu Perfil Activo</span></h3>
-                    <div style="text-align: center; padding: 25px; background: rgba(15,8,30,0.9); border-radius: 12px; border: 2px solid var(--neon-blue);">
-                        <img id="profileAvatarDisplay" src="" alt="Avatar" style="width: 75px; height: 75px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon-green); margin-bottom: 12px; display: none;">
-                        <h4 style="font-family: 'Orbitron'; color: #fff; font-size: 1.2rem;" id="profileDisplayName">@Usuario</h4>
-                        <p id="profileDisplayBio" style="font-size: 0.9rem; color: var(--neon-purple); margin-top: 6px; font-style: italic; font-weight:600;">Entusiasta de la Web3</p>
-                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;" id="profileAddress" data-i18n="walletDisconnected">Billetera no conectada</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ÓRDENES 2 ARRIBA Y 2 ABAJO -->
-            <div class="fin-card" style="margin-top: 25px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
-                    <h3 style="margin:0;"><i class="fa-solid fa-book"></i> <span data-i18n="orderBookTitle">Órdenes de Compra & Venta en Vivo</span></h3>
-                    <button type="button" onclick="recargarOrdenes()" style="background:rgba(34,211,238,0.2); border:1px solid var(--neon-blue); color:var(--neon-blue); padding:6px 12px; border-radius:8px; cursor:pointer; font-family:'Orbitron'; font-size:0.8rem;"><i class="fa-solid fa-rotate"></i> Recargar Órdenes</button>
-                </div>
-                <div id="orderBooksGrid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 15px;">
-                    <div style="background:rgba(15,8,30,0.95); padding:15px; border-radius:12px; border:2px solid #34d399;">
-                        <h4 style="color:#34d399; font-family:'Orbitron'; margin-bottom:10px; font-size:0.95rem;">ZARD Order Book</h4>
-                        <div style="width:100%; height:320px; border-radius:8px; overflow:hidden; border:1px solid rgba(52,211,153,0.3); background:#000;">
-                            <iframe id="bookZard" src="https://dexscreener.com/bsc/0xE2879d1172215E728472D7827586bd2796aFA3fB?embed=1&theme=dark&trades=0&info=0" style="width:100%; height:100%; border:none;"></iframe>
-                        </div>
-                    </div>
-                    <div style="background:rgba(15,8,30,0.95); padding:15px; border-radius:12px; border:2px solid #f59e0b;">
-                        <h4 style="color:#f59e0b; font-family:'Orbitron'; margin-bottom:10px; font-size:0.95rem;">PANGA Order Book</h4>
-                        <div style="width:100%; height:320px; border-radius:8px; overflow:hidden; border:1px solid rgba(245,158,11,0.3); background:#000;">
-                            <iframe id="bookPanga" src="https://dexscreener.com/bsc/0x4a6c3ea9e7132ad217c31f8252119f08c801366e?embed=1&theme=dark&trades=0&info=0" style="width:100%; height:100%; border:none;"></iframe>
-                        </div>
-                    </div>
-                    <div style="background:rgba(15,8,30,0.95); padding:15px; border-radius:12px; border:2px solid #f472b6;">
-                        <h4 style="color:#f472b6; font-family:'Orbitron'; margin-bottom:10px; font-size:0.95rem;">ZARED Order Book</h4>
-                        <div style="width:100%; height:320px; border-radius:8px; overflow:hidden; border:1px solid rgba(244,114,182,0.3); background:#000;">
-                            <iframe id="bookZared" src="https://dexscreener.com/bsc/0xfc2aca08fc64e51793c32e9088fc43a57d39690e?embed=1&theme=dark&trades=0&info=0" style="width:100%; height:100%; border:none;"></iframe>
-                        </div>
-                    </div>
-                    <div style="background:rgba(15,8,30,0.95); padding:15px; border-radius:12px; border:2px solid #c084fc;">
-                        <h4 style="color:#c084fc; font-family:'Orbitron'; margin-bottom:10px; font-size:0.95rem;">ZYM Order Book</h4>
-                        <div style="width:100%; height:320px; border-radius:8px; overflow:hidden; border:1px solid rgba(192,132,252,0.3); background:#000;">
-                            <iframe id="bookZym" src="https://dexscreener.com/bsc/0x3984bd80e73777f2e790892435338d032b987bc7?embed=1&theme=dark&trades=0&info=0" style="width:100%; height:100%; border:none;"></iframe>
-                        </div>
+                    <h3><i class="fa-solid fa-fire"></i> <span data-i18n="trendingTitle">Monedas en Tendencia Global (CoinGecko - Top 15)</span></h3>
+                    <div id="trendingCoinsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;">
+                        <p style="color:var(--text-muted); font-size:0.85rem; grid-column:span 3; text-align:center;" data-i18n="loadingTrending">Cargando 15 tendencias del mercado...</p>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- ======================================================= -->
-        <!-- PESTAÑA 4: MI BALANCE                                  -->
+        <!-- PESTAÑA 4: MI BALANCE & PERFIL                          -->
         <!-- ======================================================= -->
         <div id="tab-balance" class="tab-content">
             <div class="card-grid">
-                <div class="fin-card" style="text-align: center; padding: 40px 20px; grid-column: span 2;">
-                    <i class="fa-solid fa-vault" style="font-size: 3rem; color: var(--neon-blue); margin-bottom: 15px;"></i>
-                    <h3 style="justify-content: center; font-family: 'Orbitron';" data-i18n="balanceTitle">Balance Multitoken en tu Billetera Conectada</h3>
-                    
-                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 25px 0;">
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid var(--neon-blue);">
-                            <span style="font-family:'Orbitron'; color:var(--neon-blue); display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png" style="width:18px; height:18px;" alt="BNB"> BNB:</span>
-                            <span id="bnbBalanceVal" style="font-size: 1.05rem; color:#fff; font-weight:bold;">0.00 BNB</span>
-                        </div>
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid #34d399;">
-                            <span style="font-family:'Orbitron'; color:#34d399; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" style="width:18px; height:18px; border-radius:50%;" alt="ZARD"> ZARD:</span>
-                            <span id="zardBalanceVal" style="font-size: 1.05rem; color:#34d399; font-weight:bold;">0.00 ZARD</span>
-                        </div>
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid #f59e0b;">
-                            <span style="font-family:'Orbitron'; color:#f59e0b; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" style="width:18px; height:18px; border-radius:50%;" alt="PANGA"> PANGA:</span>
-                            <span id="pangaBalanceVal" style="font-size: 1.05rem; color:#fff; font-weight:bold;">0.00 PANGA</span>
-                        </div>
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid #f472b6;">
-                            <span style="font-family:'Orbitron'; color:#f472b6; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" style="width:18px; height:18px; border-radius:50%;" alt="ZARED"> ZARED:</span>
-                            <span id="zaredBalanceVal" style="font-size: 1.05rem; color:#fff; font-weight:bold;">0.00 ZARED</span>
-                        </div>
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid #c084fc;">
-                            <span style="font-family:'Orbitron'; color:#c084fc; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" style="width:18px; height:18px; border-radius:50%;" alt="ZYM"> ZYM:</span>
-                            <span id="zymBalanceVal" style="font-size: 1.05rem; color:#fff; font-weight:bold;">0.00 ZYM</span>
-                        </div>
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid #f59e0b;">
-                            <span style="font-family:'Orbitron'; color:#f59e0b; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://assets.coingecko.com/coins/images/1/small/bitcoin.png" style="width:18px; height:18px;" alt="BTC"> BTC:</span>
-                            <span id="btcBalanceVal" style="font-size: 1.05rem; color:#fff; font-weight:bold;">0.00 BTC</span>
-                        </div>
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid #34d399;">
-                            <span style="font-family:'Orbitron'; color:#34d399; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://assets.coingecko.com/coins/images/325/small/Tether.png" style="width:18px; height:18px;" alt="USDT"> USDT:</span>
-                            <span id="usdtBalanceVal" style="font-size: 1.05rem; color:#fff; font-weight:bold;">0.00 USDT</span>
-                        </div>
-                        <div style="padding: 16px; background: rgba(15,8,30,0.95); border-radius: 12px; border: 2px solid var(--neon-blue);">
-                            <span style="font-family:'Orbitron'; color:var(--neon-blue); display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:8px; font-size:0.85rem; font-weight:bold;"><img src="https://assets.coingecko.com/coins/images/6319/small/usdc.png" style="width:18px; height:18px;" alt="USDC"> USDC:</span>
-                            <span id="usdcBalanceVal" style="font-size: 1.05rem; color:#fff; font-weight:bold;">0.00 USDC</span>
+                <div class="fin-card">
+                    <h3><i class="fa-solid fa-id-badge"></i> <span data-i18n="activeProfile">Tu Perfil Activo</span></h3>
+                    <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+                        <img id="profileAvatarDisplay" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1789411086014-7b67968ed9538e215f1948583ee37c7c.png" alt="Perfil" style="width:64px; height:64px; border-radius:50%; border:2px solid var(--neon-blue); object-fit:cover;">
+                        <div>
+                            <div id="profileDisplayName" style="font-family:'Orbitron'; font-size:1.1rem; color:var(--neon-green);">@Usuario</div>
+                            <div id="profileDisplayBio" style="font-size:0.9rem; color:var(--text-muted);">Entusiasta de la Web3</div>
+                            <div id="profileAddress" style="font-size:0.78rem; color:var(--neon-blue); margin-top:4px; word-break:break-all;">Billetera no conectada</div>
                         </div>
                     </div>
                     <button type="button" class="action-btn" onclick="consultarSaldosReal()" data-i18n="updateBalanceBtn">Actualizar Saldos en Vivo</button>
                 </div>
-            </div>
 
-            <!-- MONEDAS EN TENDENCIA GLOBAL (15 TOKENS) -->
-            <div class="fin-card" style="margin-top: 25px;">
-                <h3 style="font-family:'Orbitron'; color:var(--neon-blue);"><i class="fa-solid fa-fire"></i> <span data-i18n="trendingTitle">Monedas en Tendencia Global (CoinGecko - Top 15)</span></h3>
-                <div id="trendingCoinsList" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 15px;">
-                    <p style="color:var(--text-muted); font-size:0.9rem;" data-i18n="loadingTrending">Cargando 15 tendencias del mercado...</p>
+                <div class="fin-card">
+                    <h3><i class="fa-solid fa-wallet"></i> <span data-i18n="balanceTitle">Balance Multitoken en tu Billetera Conectada</span></h3>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(34,211,238,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">BNB</span><div id="bnbBalanceVal" style="font-family:'Orbitron'; color:var(--neon-blue); font-weight:bold;">0.00 BNB</div></div>
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(52,211,153,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">ZARD</span><div id="zardBalanceVal" style="font-family:'Orbitron'; color:var(--neon-green); font-weight:bold;">0.00 ZARD</div></div>
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(245,158,11,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">PANGA</span><div id="pangaBalanceVal" style="font-family:'Orbitron'; color:var(--neon-gold); font-weight:bold;">0.00 PANGA</div></div>
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(244,114,182,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">ZARED</span><div id="zaredBalanceVal" style="font-family:'Orbitron'; color:var(--neon-pink); font-weight:bold;">0.00 ZARED</div></div>
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(192,132,252,0.4); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">ZYM</span><div id="zymBalanceVal" style="font-family:'Orbitron'; color:var(--neon-purple); font-weight:bold;">0.00 ZYM</div></div>
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">BTCB</span><div id="btcBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:bold;">0.00 BTC</div></div>
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">USDT</span><div id="usdtBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:bold;">0.00 USDT</div></div>
+                        <div style="background:rgba(15,8,30,0.9); border:1px solid rgba(255,255,255,0.2); border-radius:10px; padding:12px;"><span style="font-size:0.75rem; color:#94a3b8;">USDC</span><div id="usdcBalanceVal" style="font-family:'Orbitron'; color:#fff; font-weight:bold;">0.00 USDC</div></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -519,21 +556,22 @@
                     <h3 style="font-family:'Orbitron'; margin:0; font-size:1.5rem; color:var(--neon-blue);" data-i18n="browserTitle">Buscador Web3 Inteligente</h3>
                 </div>
                 <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:20px;" data-i18n="browserSub">Explora plataformas, contratos o páginas del ecosistema:</p>
-                
+
                 <div style="display: flex; gap: 10px; max-width: 600px; margin: 0 auto 25px auto;">
                     <input type="text" id="webSearchInput" class="profile-input" data-i18n-placeholder="searchPlaceholder" placeholder="Ingresa URL o término (ej: ZAARD, PancakeSwap)..." style="max-width: 100%; margin-bottom: 0;" onkeydown="if(event.key==='Enter') buscarenInternet()">
                     <button type="button" class="action-btn" onclick="buscarenInternet()" data-i18n="searchBtn">Buscar</button>
                 </div>
 
                 <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 30px;">
-                    <a href="https://dexscreener.com" target="_blank" style="background:rgba(30,15,60,0.9); border:1px solid #34d399; color:#34d399; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">DexScreener ↗</a>
-                    <a href="https://pancakeswap.finance" target="_blank" style="background:rgba(30,15,60,0.9); border:1px solid #f59e0b; color:#f59e0b; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">PancakeSwap ↗</a>
-                    <a href="https://www.pinksale.finance" style="background:rgba(30,15,60,0.9); border:1px solid #f472b6; color:#f472b6; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;" target="_blank">PinkSale ↗</a>
-                    <a href="https://bscscan.com" target="_blank" style="background:rgba(30,15,60,0.9); border:1px solid var(--neon-blue); color:var(--neon-blue); padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">BscScan ↗</a>
+                    <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid var(--neon-blue); color:var(--neon-blue); padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">Portal Xenocrypt ↗</a>
+                    <a href="https://dexscreener.com" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid #34d399; color:#34d399; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">DexScreener ↗</a>
+                    <a href="https://pancakeswap.finance" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid #f59e0b; color:#f59e0b; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">PancakeSwap ↗</a>
+                    <a href="https://www.pinksale.finance" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid #f472b6; color:#f472b6; padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">PinkSale ↗</a>
+                    <a href="https://bscscan.com" target="_blank" rel="noopener noreferrer" style="background:rgba(30,15,60,0.9); border:1px solid var(--neon-purple); color:var(--neon-purple); padding:8px 16px; border-radius:8px; text-decoration:none; font-family:'Orbitron'; font-size:0.8rem; font-weight:bold;">BscScan ↗</a>
                 </div>
 
                 <div id="browserResultContainer" style="width: 100%; height: 750px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(34,211,238,0.5); background: #000; box-shadow: 0 0 40px rgba(34,211,238,0.25);">
-                    <iframe id="webViewerFrame" src="https://figueredo56.github.io/DAIoficial/" style="width: 100%; height: 100%; border: none;" title="Visor Web3 ZAARD"></iframe>
+                    <iframe id="webViewerFrame" src="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" style="width: 100%; height: 100%; border: none;" title="Visor Web3 ZAARD"></iframe>
                 </div>
             </div>
         </div>
@@ -542,6 +580,10 @@
 
     <!-- SCRIPT LÓGICO -->
     <script>
+        const DEFAULT_AVATAR = 'https://photos.pinksale.finance/file/pinksale-logo-upload/1789411086014-7b67968ed9538e215f1948583ee37c7c.png';
+        const POSTS_STORAGE_KEY = 'zard_nexus_global_posts_v1';
+        const XENOCRYPT_PORTAL_URL = 'https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/';
+
         let userName = localStorage.getItem('zard_username') || '';
         let userBio = localStorage.getItem('zard_userbio') || '';
         let userAvatar = localStorage.getItem('zard_useravatar') || '';
@@ -549,13 +591,17 @@
         let cuentaActual = null;
         let mediaBase64Temp = '';
         let mediaTypeTemp = '';
+        let fbPostsRef = null;
 
         const tokenContracts = {
-            zard: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
-            panga: "0x4a6c3ea9e7132ad217c31f8252119f08c801366e",
-            zared: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e",
-            zym: "0x3984bd80e73777f2e790892435338d032b987bc7"
+            zard:  { ca: "0xE2879d1172215E728472D7827586bd2796aFA3fB", color: "#34d399" },
+            panga: { ca: "0x72faa326fa27a920a351f04e7abcbc4de522cea4", color: "#f59e0b" },
+            zared: { ca: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e", color: "#f472b6" },
+            zym:   { ca: "0x3984bd80e73777f2e790892435338d032b987bc7", color: "#c084fc" }
         };
+
+        // Opcional: agrega aquí tu firebaseConfig si quieres sincronización entre distintos dispositivos
+        const FIREBASE_CONFIG = null;
 
         const translations = {
             es: {
@@ -707,14 +753,34 @@
         window.onload = function() {
             document.getElementById('langSelector').value = currentLang;
             aplicarTraducciones(currentLang);
+            initFirebaseSync();
+            renderizarMuroGlobal();
+            sincronizarMetricasNexus();
+            iniciarRadarQuantumNexus();
+            obtenerMonedasTendencia();
 
-            if (userName) {
+            if (userName && userName.trim() !== '') {
                 document.getElementById('userInputName').value = userName;
                 document.getElementById('userBioInput').value = userBio;
                 entrarNexusDirecto();
             }
-            obtenerMonedasTendencia();
         };
+
+        function initFirebaseSync() {
+            try {
+                if (FIREBASE_CONFIG && window.firebase && !firebase.apps.length) {
+                    firebase.initializeApp(FIREBASE_CONFIG);
+                    fbPostsRef = firebase.database().ref('zard_nexus_posts');
+                    fbPostsRef.on('value', snap => {
+                        const val = snap.val();
+                        if (!val) return;
+                        const list = Object.values(val).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                        localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(list.slice(0, 60)));
+                        renderizarMuroGlobal();
+                    });
+                }
+            } catch (_) {}
+        }
 
         function cambiarPestana(evt, tabId) {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
@@ -726,13 +792,6 @@
         function recargarIframe(iframeId) {
             const frame = document.getElementById(iframeId);
             if (frame) frame.src = frame.src;
-        }
-
-        function recargarOrdenes() {
-            ['bookZard', 'bookPanga', 'bookZared', 'bookZym'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.src = el.src;
-            });
         }
 
         function cambiarIdiomaGlobal(lang) {
@@ -763,9 +822,13 @@
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) { 
-                userAvatar = e.target.result; 
+            reader.onload = function(e) {
+                userAvatar = e.target.result;
                 localStorage.setItem('zard_useravatar', userAvatar);
+                const avDisp = document.getElementById('profileAvatarDisplay');
+                if (avDisp) avDisp.src = userAvatar;
+                const hdAv = document.getElementById('headerUserAvatar');
+                if (hdAv) hdAv.src = userAvatar;
             };
             reader.readAsDataURL(file);
         }
@@ -797,12 +860,10 @@
             document.getElementById('profileDisplayName').innerText = formattedName;
             document.getElementById('profileDisplayBio').innerText = userBio;
 
-            if (userAvatar) {
-                document.getElementById('headerUserAvatar').src = userAvatar;
-                const avDisp = document.getElementById('profileAvatarDisplay');
-                avDisp.src = userAvatar;
-                avDisp.style.display = 'block';
-            }
+            const activeAv = userAvatar || DEFAULT_AVATAR;
+            document.getElementById('headerUserAvatar').src = activeAv;
+            const avDisp = document.getElementById('profileAvatarDisplay');
+            if (avDisp) avDisp.src = activeAv;
         }
 
         function cambiarPerfil() {
@@ -869,10 +930,10 @@
                 const balanceWei = await window.ethereum.request({ method: 'eth_getBalance', params: [cuentaActual, 'latest'] });
                 document.getElementById('bnbBalanceVal').innerText = (parseInt(balanceWei, 16) / 1e18).toFixed(4) + ' BNB';
 
-                await consultarTokenBalance(tokenContracts.zard, 'zardBalanceVal', 'ZARD');
-                await consultarTokenBalance(tokenContracts.panga, 'pangaBalanceVal', 'PANGA');
-                await consultarTokenBalance(tokenContracts.zared, 'zaredBalanceVal', 'ZARED');
-                await consultarTokenBalance(tokenContracts.zym, 'zymBalanceVal', 'ZYM');
+                await consultarTokenBalance(tokenContracts.zard.ca, 'zardBalanceVal', 'ZARD');
+                await consultarTokenBalance(tokenContracts.panga.ca, 'pangaBalanceVal', 'PANGA');
+                await consultarTokenBalance(tokenContracts.zared.ca, 'zaredBalanceVal', 'ZARED');
+                await consultarTokenBalance(tokenContracts.zym.ca, 'zymBalanceVal', 'ZYM');
             } catch (e) { console.error("Error consultando saldos:", e); }
         }
 
@@ -901,31 +962,200 @@
             reader.readAsDataURL(file);
         }
 
+        function obtenerPostsGuardados() {
+            try {
+                const raw = localStorage.getItem(POSTS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function renderizarMuroGlobal() {
+            const muro = document.getElementById('muroPublicaciones');
+            if (!muro) return;
+            const posts = obtenerPostsGuardados();
+            if (!posts.length) {
+                muro.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem; margin-top:12px;">Aún no hay publicaciones. ¡Sé el primero en compartir en Square!</p>`;
+                return;
+            }
+
+            muro.innerHTML = posts.map(p => {
+                const safeAuthor = (p.author || '@ZAARD_ALX').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const safeBio = (p.bio || 'ZAARD INNOVATION').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const safeText = p.text ? p.text.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') : '';
+                const av = p.avatar || DEFAULT_AVATAR;
+                const mediaHtml = p.media
+                    ? `<div class="post-media-container">${p.mediaType === 'video' ? `<video controls src="${p.media}"></video>` : `<img src="${p.media}">`}</div>`
+                    : '';
+
+                return `
+                    <div class="post-card">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <img src="${av}" style="width:40px; height:40px; border-radius:50%; border:2px solid var(--neon-blue); object-fit:cover;">
+                            <div>
+                                <span style="font-family:'Orbitron'; color:var(--neon-blue); font-size:0.95rem; font-weight:bold;">${safeAuthor}</span>
+                                <span style="font-size:0.75rem; color:var(--text-muted); display:block;">${safeBio}</span>
+                            </div>
+                        </div>
+                        ${safeText ? `<div class="post-text-content">${safeText}</div>` : ''}
+                        ${mediaHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
         function crearPublicacion() {
             const texto = document.getElementById('postText').value.trim();
             if (!texto && !mediaBase64Temp) { alert('Escribe algo o adjunta multimedia.'); return; }
-            
-            const muro = document.getElementById('muroPublicaciones');
-            const postHTML = `
-                <div class="post-card">
-                    <div style="display:flex; align-items:center; gap:12px;">
-                        <img src="${userAvatar || 'https://photos.pinksale.finance/file/pinksale-logo-upload/1789411086014-7b67968ed9538e215f1948583ee37c7c.png'}" style="width:40px; height:40px; border-radius:50%; border:2px solid var(--neon-blue); object-fit:cover;">
-                        <div>
-                            <span style="font-family:'Orbitron'; color:var(--neon-blue); font-size:0.95rem; font-weight:bold;">${userName}</span>
-                            <span style="font-size:0.75rem; color:var(--text-muted); display:block;">${userBio}</span>
-                        </div>
-                    </div>
-                    ${texto ? `<div class="post-text-content">${texto}</div>` : ''}
-                    ${mediaBase64Temp ? `<div class="post-media-container">${mediaTypeTemp === 'video' ? `<video controls src="${mediaBase64Temp}"></video>` : `<img src="${mediaBase64Temp}">`}</div>` : ''}
-                </div>
-            `;
-            muro.insertAdjacentHTML('afterbegin', postHTML);
+
+            const authorName = userName || '@ZAARD_ALX';
+            const authorBio = userBio || 'Apoya al 100% el ecosistema ZAARD INNOVATION';
+            const authorAv = userAvatar || DEFAULT_AVATAR;
+
+            const nuevoPost = {
+                id: 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                ts: Date.now(),
+                author: authorName,
+                bio: authorBio,
+                avatar: authorAv,
+                text: texto,
+                media: mediaBase64Temp || '',
+                mediaType: mediaTypeTemp || ''
+            };
+
+            const posts = obtenerPostsGuardados();
+            posts.unshift(nuevoPost);
+            try {
+                localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(posts.slice(0, 40)));
+            } catch (_) {
+                const liviano = { ...nuevoPost, media: '', mediaType: '' };
+                posts[0] = liviano;
+                try { localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(posts.slice(0, 40))); } catch (_) {}
+            }
+
+            if (fbPostsRef) {
+                try { fbPostsRef.child(nuevoPost.id).set(nuevoPost); } catch (_) {}
+            }
+
+            renderizarMuroGlobal();
             document.getElementById('postText').value = '';
             document.getElementById('postMediaFile').value = '';
             document.getElementById('fileNameDisplay').innerText = '';
             mediaBase64Temp = '';
             mediaTypeTemp = '';
             alert('¡Publicación compartida con éxito en Square!');
+        }
+
+        async function sincronizarMetricasNexus() {
+            try {
+                const list = Object.values(tokenContracts).map(t => t.ca).join(',');
+                const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${list}`);
+                const data = await res.json();
+                const pairs = Array.isArray(data.pairs) ? data.pairs : [];
+
+                Object.entries(tokenContracts).forEach(([sym, cfg]) => {
+                    const top = pairs
+                        .filter(p => p.baseToken?.address?.toLowerCase() === cfg.ca.toLowerCase())
+                        .sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0];
+                    if (!top) return;
+
+                    const pr = Number(top.priceUsd || 0);
+                    const liq = Number(top.liquidity?.usd || 0);
+                    const vol = Number(top.volume?.h24 || 0);
+
+                    const pEl = document.getElementById(`m-price-${sym}`);
+                    const lEl = document.getElementById(`m-liq-${sym}`);
+                    const vEl = document.getElementById(`m-vol-${sym}`);
+
+                    if (pEl && pr > 0) pEl.textContent = pr < 0.0001 ? "$" + pr.toExponential(2) : (pr < 1 ? "$" + pr.toFixed(6) : "$" + pr.toFixed(2));
+                    if (lEl && liq > 0) lEl.textContent = "$" + liq.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 2 });
+                    if (vEl && vol > 0) vEl.textContent = "$" + vol.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 2 });
+                });
+            } catch (_) {}
+        }
+
+        function iniciarRadarQuantumNexus() {
+            const canvases = Array.from(document.querySelectorAll('.nexus-bubble-canvas'));
+            const engines = canvases.map(canvas => {
+                const sym = canvas.dataset.sym;
+                const nodes = Array.from({ length: 7 }, (_, i) => ({
+                    ang: i * 0.9,
+                    spd: (i % 2 === 0 ? 1 : -1) * (0.014 + i * 0.002),
+                    dist: 0.25 + (i % 3) * 0.18,
+                    r: i === 0 ? 6.5 : 4.2
+                }));
+                return { canvas, sym, ctx: canvas.getContext('2d'), w: 0, h: 0, nodes };
+            });
+
+            function resizeBubbles() {
+                engines.forEach(e => {
+                    const rect = e.canvas.getBoundingClientRect();
+                    e.w = e.canvas.width = Math.max(rect.width, 160);
+                    e.h = e.canvas.height = Math.max(rect.height, 100);
+                });
+            }
+            window.addEventListener('resize', resizeBubbles);
+            resizeBubbles();
+
+            function tick() {
+                engines.forEach(e => {
+                    if (e.canvas.offsetParent === null) return;
+                    if (e.w === 0 || e.h === 0) resizeBubbles();
+                    const { ctx, w, h, nodes, sym } = e;
+                    const color = (tokenContracts[sym] && tokenContracts[sym].color) || '#22d3ee';
+                    const cx = w * 0.5;
+                    const cy = h * 0.5;
+                    const maxR = Math.min(w, h) * 0.42;
+
+                    ctx.clearRect(0, 0, w, h);
+                    const pts = nodes.map(n => {
+                        n.ang += n.spd;
+                        return { x: cx + Math.cos(n.ang) * maxR * n.dist, y: cy + Math.sin(n.ang) * maxR * n.dist * 0.8, r: n.r };
+                    });
+
+                    ctx.save();
+                    pts.forEach((p, idx) => {
+                        ctx.strokeStyle = color;
+                        ctx.globalAlpha = 0.35;
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy);
+                        ctx.lineTo(p.x, p.y);
+                        ctx.stroke();
+                        if (idx > 0) {
+                            ctx.globalAlpha = 0.18;
+                            ctx.beginPath();
+                            ctx.moveTo(pts[idx - 1].x, pts[idx - 1].y);
+                            ctx.lineTo(p.x, p.y);
+                            ctx.stroke();
+                        }
+                    });
+                    ctx.restore();
+
+                    pts.forEach(p => {
+                        ctx.save();
+                        ctx.fillStyle = color;
+                        ctx.shadowColor = color;
+                        ctx.shadowBlur = 10;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    });
+
+                    ctx.save();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.shadowColor = color;
+                    ctx.shadowBlur = 16;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                requestAnimationFrame(tick);
+            }
+            tick();
         }
 
         async function obtenerMonedasTendencia() {
@@ -955,6 +1185,11 @@
             const query = document.getElementById('webSearchInput').value.trim();
             const container = document.getElementById('browserResultContainer');
             if (!query) return;
+
+            if (query.toLowerCase().includes('xenocrypt')) {
+                container.innerHTML = `<iframe id="webViewerFrame" src="${XENOCRYPT_PORTAL_URL}" style="width: 100%; height: 100%; border: none;" title="Portal Xenocrypt"></iframe>`;
+                return;
+            }
 
             if (query.startsWith('http://') || query.startsWith('https://')) {
                 container.innerHTML = `<iframe id="webViewerFrame" src="${query}" style="width: 100%; height: 100%; border: none;" title="Visor Web3"></iframe>`;
