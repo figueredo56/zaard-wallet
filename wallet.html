@@ -92,6 +92,11 @@
             100% { box-shadow: 0 0 30px rgba(244, 114, 182, 0.48), 0 0 60px rgba(192, 132, 252, 0.28); }
         }
 
+        @keyframes holoSweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            55%, 100% { transform: translateX(260%) skewX(-22deg); }
+        }
+
         .app-container { max-width: 1350px; margin: 0 auto; padding: 20px; display: none; padding-bottom: 80px; }
 
         /* CABECERA PRINCIPAL */
@@ -126,23 +131,32 @@
             color: #fff; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: bold;
         }
 
-        /* NAVEGACIÓN PESTAÑAS */
-        .tabs-nav { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 25px; }
+        /* NAVEGACIÓN PESTAÑAS COLORIDAS */
+        .tabs-nav { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 12px 2px; margin-bottom: 22px; }
         .tab-btn, .tab-link {
-            background: rgba(25, 12, 50, 0.92); border: 2px solid rgba(168, 85, 247, 0.55); color: var(--text-muted);
-            padding: 12px 18px; border-radius: 12px; font-family: 'Orbitron', sans-serif; font-size: 0.82rem;
-            white-space: nowrap; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-            box-shadow: 0 0 16px rgba(168, 85, 247, 0.25); font-weight: 700;
+            position: relative;
+            background: rgba(25, 12, 50, 0.92); border: 2px solid rgba(168, 85, 247, 0.55); color: #ffffff;
+            padding: 12px 18px; border-radius: 12px; font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
+            white-space: nowrap; cursor: pointer; transition: 0.28s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.25); font-weight: 800; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
         }
-        .tab-btn:hover, .tab-link:hover { border-color: var(--neon-blue); color: var(--neon-blue); transform: translateY(-2px); box-shadow: 0 0 24px rgba(34, 211, 238, 0.45); }
+        .tab-btn:hover, .tab-link:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.14); }
+
+        .nav-square   { background: linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(14, 116, 144, 0.78)); border-color: #22d3ee; color: #cffafe; box-shadow: 0 0 18px rgba(34, 211, 238, 0.38); }
+        .nav-muro     { background: linear-gradient(135deg, rgba(52, 211, 153, 0.28), rgba(6, 95, 70, 0.78)); border-color: #34d399; color: #d1fae5; box-shadow: 0 0 18px rgba(52, 211, 153, 0.38); }
+        .nav-finance  { background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(146, 64, 14, 0.78)); border-color: #fbbf24; color: #fef3c7; box-shadow: 0 0 18px rgba(251, 191, 36, 0.38); }
+        .nav-xenocrypt{ background: linear-gradient(135deg, rgba(99, 102, 241, 0.34), rgba(34, 211, 238, 0.32)); border-color: #38bdf8; color: #e0f2fe; box-shadow: 0 0 22px rgba(56, 189, 248, 0.45); }
+        .nav-tracker  { background: linear-gradient(135deg, rgba(244, 114, 182, 0.3), rgba(157, 23, 77, 0.78)); border-color: #f472b6; color: #fce7f3; box-shadow: 0 0 18px rgba(244, 114, 182, 0.38); }
+        .nav-coins    { background: linear-gradient(135deg, rgba(192, 132, 252, 0.32), rgba(107, 33, 168, 0.78)); border-color: #c084fc; color: #f3e8ff; box-shadow: 0 0 18px rgba(192, 132, 252, 0.38); }
+        .nav-balance  { background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(20, 184, 166, 0.35)); border-color: #2dd4bf; color: #ccfbf1; box-shadow: 0 0 18px rgba(45, 212, 191, 0.38); }
+        .nav-browser  { background: linear-gradient(135deg, rgba(251, 146, 60, 0.32), rgba(154, 52, 18, 0.78)); border-color: #fb923c; color: #ffedd5; box-shadow: 0 0 18px rgba(251, 146, 60, 0.38); }
+
         .tab-btn.active {
-            background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(52, 211, 153, 0.2)); color: #fff; border-color: var(--neon-blue);
-            box-shadow: 0 0 28px rgba(34, 211, 238, 0.65), 0 0 40px rgba(52, 211, 153, 0.25); font-weight: 900;
-        }
-        .tab-link.xenocrypt-link {
-            border-color: rgba(34, 211, 238, 0.75);
-            color: var(--neon-blue);
-            background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(192, 132, 252, 0.18));
+            color: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 0 28px rgba(34, 211, 238, 0.8), 0 0 42px rgba(192, 132, 252, 0.55);
+            font-weight: 900;
+            transform: translateY(-2px) scale(1.03);
         }
 
         .tab-content { display: none; animation: fadeIn 0.3s ease; }
@@ -185,6 +199,91 @@
             box-shadow: 0 0 24px rgba(168, 85, 247, 0.6), 0 0 36px rgba(34, 211, 238, 0.35); transition: 0.3s;
         }
         .action-btn:hover { transform: scale(1.05); box-shadow: 0 0 36px var(--neon-blue), 0 0 45px var(--neon-green); }
+
+        /* CARRUSEL PANORÁMICO ROTATIVO SUPER WOW */
+        .wow-banner-showcase {
+            position: relative;
+            overflow: hidden;
+            margin-top: 8px;
+            border-radius: 18px;
+            padding: 22px 18px;
+            border: 2px solid #22d3ee;
+            background:
+                linear-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(244, 114, 182, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.25), transparent 62%),
+                linear-gradient(145deg, #050819 0%, #170933 52%, #051624 100%);
+            background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+            box-shadow: 0 0 38px rgba(34, 211, 238, 0.45), 0 0 72px rgba(192, 132, 252, 0.26), inset 0 0 26px rgba(52, 211, 153, 0.14);
+            animation: quantumPulse 3.4s infinite ease-in-out;
+        }
+        .wow-banner-header {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .wow-banner-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 900;
+            background: linear-gradient(90deg, #22d3ee, #34d399, #f472b6, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        .wow-banner-badge {
+            font-family: 'Orbitron', sans-serif; font-size: 0.72rem; font-weight: 800;
+            color: #ffffff; background: linear-gradient(135deg, rgba(168, 85, 247, 0.65), rgba(34, 211, 238, 0.65));
+            border: 1px solid #22d3ee; padding: 4px 10px; border-radius: 999px;
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+        }
+        .landscape-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 340px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid rgba(52, 211, 153, 0.72);
+            background: #04020c;
+            box-shadow: 0 0 32px rgba(34, 211, 238, 0.35), 0 0 55px rgba(244, 114, 182, 0.22);
+        }
+        .landscape-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 0.85s ease, transform 4.4s ease;
+            pointer-events: none;
+        }
+        .landscape-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+        .holo-glint {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 38%;
+            height: 140%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), rgba(34, 211, 238, 0.22), transparent);
+            z-index: 3;
+            pointer-events: none;
+            animation: holoSweep 4.4s infinite ease-in-out;
+        }
+        .wow-dots {
+            display: flex; justify-content: center; gap: 8px; margin-top: 14px;
+        }
+        .wow-dot {
+            width: 26px; height: 7px; border-radius: 999px; border: 1px solid rgba(34, 211, 238, 0.65);
+            background: rgba(255, 255, 255, 0.15); cursor: pointer; transition: 0.3s;
+        }
+        .wow-dot.active {
+            width: 42px;
+            background: linear-gradient(90deg, #22d3ee, #34d399, #f472b6);
+            box-shadow: 0 0 14px #22d3ee;
+            border-color: #ffffff;
+        }
 
         /* MURO DE PUBLICACIONES */
         .post-card {
@@ -389,16 +488,16 @@
             </div>
         </header>
 
-        <!-- NAVEGACIÓN PESTAÑAS -->
+        <!-- NAVEGACIÓN PESTAÑAS COLORIDAS -->
         <div class="tabs-nav">
-            <button type="button" class="tab-btn active" onclick="cambiarPestana(event, 'tab-square')"><i class="fa-solid fa-comments"></i> <span data-i18n="tabSquare">Square</span></button>
-            <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-muro')"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="tabMuro">Muro & Rastreo</span></button>
-            <a href="https://figueredo56.github.io/index.html/?img=zaard" target="_blank" rel="noopener noreferrer" class="tab-link"><i class="fa-solid fa-shield-halved"></i> ZAARD FINANCE</a>
-            <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" class="tab-link xenocrypt-link"><i class="fa-solid fa-atom"></i> Portal Xenocrypt ↗</a>
-            <a href="https://figueredo56.github.io/zaard-tracker/" target="_blank" rel="noopener noreferrer" class="tab-link"><i class="fa-solid fa-chart-line"></i> <span data-i18n="tabTracker">Tracker & Velas</span></a>
-            <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-coins')"><i class="fa-solid fa-coins"></i> <span data-i18n="tabCoins">Monedas & Tokens</span></button>
-            <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-balance')"><i class="fa-solid fa-wallet"></i> <span data-i18n="tabBalance">Mi Balance</span></button>
-            <button type="button" class="tab-btn" onclick="cambiarPestana(event, 'tab-browser')"><i class="fa-solid fa-globe"></i> <span data-i18n="tabBrowser">Buscador Web3</span></button>
+            <button type="button" class="tab-btn nav-square active" onclick="cambiarPestana(event, 'tab-square')"><i class="fa-solid fa-comments"></i> <span data-i18n="tabSquare">Square</span></button>
+            <button type="button" class="tab-btn nav-muro" onclick="cambiarPestana(event, 'tab-muro')"><i class="fa-solid fa-chart-pie"></i> <span data-i18n="tabMuro">Muro & Rastreo</span></button>
+            <a href="https://figueredo56.github.io/index.html/?img=zaard" target="_blank" rel="noopener noreferrer" class="tab-link nav-finance"><i class="fa-solid fa-shield-halved"></i> ZAARD FINANCE</a>
+            <a href="https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/" target="_blank" rel="noopener noreferrer" class="tab-link nav-xenocrypt"><i class="fa-solid fa-atom"></i> Portal Xenocrypt ↗</a>
+            <a href="https://figueredo56.github.io/zaard-tracker/" target="_blank" rel="noopener noreferrer" class="tab-link nav-tracker"><i class="fa-solid fa-chart-line"></i> <span data-i18n="tabTracker">Tracker & Velas</span></a>
+            <button type="button" class="tab-btn nav-coins" onclick="cambiarPestana(event, 'tab-coins')"><i class="fa-solid fa-coins"></i> <span data-i18n="tabCoins">Monedas & Tokens</span></button>
+            <button type="button" class="tab-btn nav-balance" onclick="cambiarPestana(event, 'tab-balance')"><i class="fa-solid fa-wallet"></i> <span data-i18n="tabBalance">Mi Balance</span></button>
+            <button type="button" class="tab-btn nav-browser" onclick="cambiarPestana(event, 'tab-browser')"><i class="fa-solid fa-globe"></i> <span data-i18n="tabBrowser">Buscador Web3</span></button>
         </div>
 
         <!-- ======================================================= -->
@@ -603,6 +702,18 @@
                     </div>
                 </div>
             </div>
+
+            <!-- CARRUSEL PANORÁMICO INFERIOR EN MONEDAS & TOKENS -->
+            <div class="wow-banner-showcase" data-showcase-group>
+                <div class="wow-banner-header">
+                    <div class="wow-banner-title">⚡ XENOCRYPT PANORAMIC SHOWCASE</div>
+                    <div class="wow-banner-badge" data-showcase-counter>FRAME 01 / 04</div>
+                </div>
+                <div class="landscape-stage">
+                    <div class="holo-glint"></div>
+                </div>
+                <div class="wow-dots" data-showcase-dots></div>
+            </div>
         </div>
 
         <!-- ======================================================= -->
@@ -691,6 +802,18 @@
 
                 <canvas id="quantumEcosystemPulseChart" class="pulse-chart-canvas"></canvas>
             </div>
+
+            <!-- CARRUSEL PANORÁMICO INFERIOR EN MI BALANCE -->
+            <div class="wow-banner-showcase" data-showcase-group>
+                <div class="wow-banner-header">
+                    <div class="wow-banner-title">✨ ZAARD QUANTUM GALLERY</div>
+                    <div class="wow-banner-badge" data-showcase-counter>FRAME 01 / 04</div>
+                </div>
+                <div class="landscape-stage">
+                    <div class="holo-glint"></div>
+                </div>
+                <div class="wow-dots" data-showcase-dots></div>
+            </div>
         </div>
 
         <!-- ======================================================= -->
@@ -752,6 +875,13 @@
         const POSTS_STORAGE_KEY = 'zard_nexus_global_posts_v1';
         const XENOCRYPT_PORTAL_URL = 'https://figueredo56.github.io/ZAARD-POTAL-XENOCRYPT-/';
         const ZAARD_OFFICIAL_WEB_URL = 'https://figueredo56.github.io/DAIoficial/';
+
+        const LANDSCAPE_SHOWCASE_IMAGES = [
+            'https://photos.pinksale.finance/file/pinksale-logo-upload/1795646596681-e86895b90a31625a5d3757a4182113d2.jpg',
+            'https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png',
+            'https://photos.pinksale.finance/file/pinksale-logo-upload/1794687559048-16ebac67278e144f98b264e40bf5690d.png',
+            'https://photos.pinksale.finance/file/pinksale-logo-upload/1794778012283-75f376ee8b42fbf00a8a9e5c9d9799a8.png'
+        ];
 
         let userName = localStorage.getItem('zard_username') || '';
         let userBio = localStorage.getItem('zard_userbio') || '';
@@ -930,6 +1060,7 @@
             document.getElementById('langSelector').value = currentLang;
             aplicarTraducciones(currentLang);
             initFirebaseSync();
+            iniciarCarruselesPanoramicos();
             renderizarMuroGlobal();
             sincronizarMetricasNexus();
             sincronizarMayoresMercado();
@@ -943,6 +1074,52 @@
                 entrarNexusDirecto();
             }
         };
+
+        function iniciarCarruselesPanoramicos() {
+            const groups = Array.from(document.querySelectorAll('[data-showcase-group]'));
+            if (!groups.length) return;
+
+            const controllers = groups.map(group => {
+                const stage = group.querySelector('.landscape-stage');
+                const dotsWrap = group.querySelector('[data-showcase-dots]');
+                const counter = group.querySelector('[data-showcase-counter]');
+
+                const slides = LANDSCAPE_SHOWCASE_IMAGES.map((src, idx) => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `ZAARD Xenocrypt Showcase ${idx + 1}`;
+                    img.className = 'landscape-slide' + (idx === 0 ? ' active' : '');
+                    stage.appendChild(img);
+                    return img;
+                });
+
+                const dots = LANDSCAPE_SHOWCASE_IMAGES.map((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'wow-dot' + (idx === 0 ? ' active' : '');
+                    dot.setAttribute('aria-label', `Imagen ${idx + 1}`);
+                    dot.onclick = () => setSlide(idx);
+                    dotsWrap.appendChild(dot);
+                    return dot;
+                });
+
+                let currentIdx = 0;
+                function setSlide(index) {
+                    currentIdx = ((index % slides.length) + slides.length) % slides.length;
+                    slides.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+                    dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+                    if (counter) {
+                        counter.textContent = `FRAME 0${currentIdx + 1} / 0${slides.length}`;
+                    }
+                }
+
+                return { next: () => setSlide(currentIdx + 1) };
+            });
+
+            setInterval(() => {
+                controllers.forEach(ctrl => ctrl.next());
+            }, 3400);
+        }
 
         function initFirebaseSync() {
             try {
@@ -1316,7 +1493,6 @@
                     t += 0.035;
                     ctx.clearRect(0, 0, w, h);
 
-                    // Líneas guía sutiles
                     ctx.save();
                     ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
                     ctx.lineWidth = 1;
@@ -1363,7 +1539,6 @@
                         }
                         ctx.stroke();
 
-                        // Punto pulsante y etiqueta del valor en vivo
                         const pulseR = isFocus ? 6.5 + Math.sin(t * 5) * 2.2 : 3.5;
                         ctx.fillStyle = '#ffffff';
                         ctx.beginPath();
